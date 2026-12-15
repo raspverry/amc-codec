@@ -1,0 +1,103 @@
+{
+  "dataset": "nine reused development images; private individual records withheld",
+  "AVIF_reference": "reused mixed libaom speed 0/2",
+  "aggregate": {
+    "candidate_settings": 233,
+    "selected_pairs": 54,
+    "fresh_AVIF_settings": 0,
+    "entropy_tag_counts": {
+      "0": 801,
+      "2": 131
+    },
+    "models": {
+      "fixed": {
+        "bytes": 207,
+        "sha256": "eb6903c5c5450beed7a47d05831cb4e67303b3473ebe543be46f19fd3d0add44"
+      },
+      "learned": {
+        "bytes": 6279,
+        "sha256": "bcd4cfaa006a973d0657136c138915ee8522fb33b45380ddf076591dc0d06e22"
+      }
+    },
+    "thresholds": {
+      "40": {
+        "learned_vs_fixed": {
+          "n": 9,
+          "wins": 1,
+          "wins_30pct": 0,
+          "geomean_ratio": 1.616197599202024,
+          "total_ratio": 1.2622101250415374,
+          "bytes": 1014177,
+          "reference_bytes": 803493
+        },
+        "shared_learned_vs_fixed": {
+          "n": 9,
+          "wins": 2,
+          "wins_30pct": 0,
+          "geomean_ratio": 1.2130344215249071,
+          "total_ratio": 1.1945784980509229,
+          "bytes": 957954,
+          "reference_bytes": 801918
+        },
+        "fixed": {
+          "candidates": 9,
+          "standalone_vs_AVIF": {
+            "n": 9,
+            "wins": 0,
+            "wins_30pct": 0,
+            "geomean_ratio": 3.097010567671226,
+            "total_ratio": 2.4277353428167414,
+            "bytes": 803493,
+            "reference_bytes": 330964
+          },
+          "shared_vs_AVIF": {
+            "n": 9,
+            "wins": 0,
+            "wins_30pct": 0,
+            "geomean_ratio": 3.0380619790236016,
+            "total_ratio": 2.422976517083429,
+            "bytes": 801918,
+            "reference_bytes": 330964
+          },
+          "amortized_total_ratio": 2.4236019627512357
+        },
+        "learned": {
+          "candidates": 9,
+          "standalone_vs_AVIF": {
+            "n": 9,
+            "wins": 0,
+            "wins_30pct": 0,
+            "geomean_ratio": 5.005381044173532,
+            "total_ratio": 3.064312130624479,
+            "bytes": 1014177,
+            "reference_bytes": 330964
+          },
+          "shared_vs_AVIF": {
+            "n": 9,
+            "wins": 0,
+            "wins_30pct": 0,
+            "geomean_ratio": 3.68527375528171,
+            "total_ratio": 2.894435648590179,
+            "bytes": 957954,
+            "reference_bytes": 330964
+          },
+          "amortized_total_ratio": 2.913407500513651
+        },
+        "retained_family": {
+          "n": 9,
+          "wins": 5,
+          "wins_30pct": 1,
+          "geomean_ratio": 0.9530562132201265,
+          "total_ratio": 0.9969694589139604,
+          "bytes": 329961,
+          "reference_bytes": 330964
+        },
+        "new_family_wins": 0
+      }
+    }
+  },
+  "previous_AVIF_speed_counts": {
+    "2": 3,
+    "0": 6
+  }
+}

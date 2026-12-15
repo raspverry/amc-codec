@@ -138,3 +138,45 @@ def dec_interleaved(blob,n,freq):
    x=(x<<8)|blob[p];p+=1
  if p!=len(blob) or x!=L:raise ValueError('interleaved state mismatch')
  return ids
+
+
+def enc_indexed(ids,schedule,freq):
+ """One rANS stream, integer CDF schedule known to both encoder and decoder."""
+ f,c=_interleaved_tables(freq);models,alphabet=f.shape
+ a=np.ascontiguousarray(ids,dtype=np.uint32).ravel();s=np.ascontiguousarray(schedule,dtype=np.uint32).ravel()
+ if a.size!=s.size or int(a.max(initial=0))>=alphabet or int(s.max(initial=0))>=models:raise ValueError('indexed symbols')
+ if lib is not None and hasattr(lib,'amc_rans_indexed_encode'):
+  fn=lib.amc_rans_indexed_encode
+  fn.argtypes=[u32,u32,ct.c_size_t,u16,u16,ct.c_size_t,ct.c_size_t,u8,ct.c_size_t];fn.restype=ct.c_int64
+  out=np.empty(a.size*4+16,np.uint8);p=fn(a,s,a.size,f.ravel(),c.ravel(),models,alphabet,out,len(out))
+  if p<0:raise ValueError('indexed encode')
+  return out[p:].tobytes()
+ x=L;tail=bytearray()
+ for i in range(a.size-1,-1,-1):
+  j,k=int(s[i]),int(a[i]);ff,cc=int(f[j,k]),int(c[j,k])
+  while x>=((L>>12)<<8)*ff:tail.append(x&255);x>>=8
+  x=((x//ff)<<12)+x%ff+cc
+ return struct.pack('<I',x)+bytes(tail[::-1])
+
+
+def dec_indexed(blob,schedule,freq):
+ f,c=_interleaved_tables(freq);models,alphabet=f.shape
+ s=np.ascontiguousarray(schedule,dtype=np.uint32).ravel();n=s.size
+ if int(s.max(initial=0))>=models or len(blob)<4:raise ValueError('indexed length')
+ lut=np.ascontiguousarray(np.stack([np.repeat(np.arange(alphabet,dtype=np.uint16),row) for row in f]))
+ ids=np.empty(n,np.uint32);src=np.frombuffer(blob,np.uint8)
+ if lib is not None and hasattr(lib,'amc_rans_indexed_decode'):
+  fn=lib.amc_rans_indexed_decode
+  fn.argtypes=[u8,ct.c_size_t,u32,u32,ct.c_size_t,u16,u16,u16,ct.c_size_t,ct.c_size_t];fn.restype=ct.c_int
+  if fn(src,len(src),ids,s,n,f.ravel(),c.ravel(),lut.ravel(),models,alphabet):raise ValueError('indexed decode')
+  return ids
+ x=struct.unpack_from('<I',blob)[0];p=4
+ if x<L:raise ValueError('indexed state')
+ for i in range(n):
+  j=int(s[i]);slot=x&4095;k=int(lut[j,slot]);ids[i]=k
+  x=int(f[j,k])*(x>>12)+slot-int(c[j,k])
+  while x<L:
+   if p>=len(blob):raise ValueError('indexed truncated')
+   x=(x<<8)|blob[p];p+=1
+ if p!=len(blob) or x!=L:raise ValueError('indexed state mismatch')
+ return ids
