@@ -17,6 +17,7 @@ AMC is an experimental, independent still-image codec research project. Its goal
 | v0.11 experimental | [End-to-end multiscale neural lifting](docs/AMC11.md); fresh synthetic shared files 29.07% smaller geometrically than the fixed ablation, still larger than AVIF. No new family minimum. |
 | v0.12 experimental | [Causal context mixture and pixel-domain RD allocation](docs/AMC12.md); 6 of 8 previously published reference minima improve. Across 13 newly evaluated images, total bytes are 0.24% above AVIF and geometric mean 16.73% above. Target not met. |
 | v0.13 experimental | [Source-disjoint learned reconstruction](docs/AMC13.md); AD13 improves PSNR on 166/168 same-symbol pairs, but no 40 dB minimum improves. Extended family total on three source-disjoint tests is 20.71% larger than AVIF. Target not met. |
+| v0.14 experimental | [Source-disjoint vector coding and anisotropic allocation](docs/AMC14.md); one historical family minimum improved by 0.68%; four fresh images total 6.84% larger than AVIF. Target not met. |
 | Next | Larger source-disjoint natural-photo training, joint quantized analysis/synthesis and spatial/channel entropy, deterministic decoding and independent evaluation. |
 
 The development images were reused; these numbers are not independently validated benchmark claims. Private or commercial source images are not included in this public repository. A reproducible synthetic benchmark is provided, and independent images can be supplied locally.
@@ -50,6 +51,8 @@ python codec/amc12_rd.py recode allocated.ar12 parent.ar12
 python codec/amc12_rd.py decode parent.ar12 decoded.png
 python codec/amc13_auto.py encode input.png restored.amc --target 40
 python codec/amc13_auto.py decode restored.amc decoded.png
+python codec/amc14_auto.py encode input.png result.amc --target 40
+python codec/amc14_auto.py decode result.amc reconstructed.png
 make benchmark
 ```
 

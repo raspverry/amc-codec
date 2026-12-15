@@ -65,3 +65,14 @@ bytes at the 40 dB floor. Source-disjoint three-image total is 20.71%
 larger; no 30% achievement. Training model and rate logs, Gaussian
 test-channel and reverse-water-filling verification, measured file hashes,
 negative results and partial-grid recovery limitation are published.
+
+## AMC14 — vector coding and anisotropic allocation
+
+[AMC14](AMC14.md) uses 32 BSDS500 train and 8 validation sources, learned
+entropy-constrained Q4 vector dictionaries and an independent four-image
+Kodak test (384px), plus four reused controls. The validation proxy improves
+0.51%, but complete vector files do not beat prior family minima; AP14
+wins 0/96 exact packets. AQ14 beats AR12-parent on 3/8 and improves one
+wider family minimum by 0.68%. Four fresh retained files total 142,348 vs
+133,235 AVIF bytes at the 40 dB floor; no 30% wins. Data manifests, measured
+file hashes, full grids and monotone training traces are published.

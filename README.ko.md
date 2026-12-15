@@ -17,6 +17,7 @@ AMC는 독립 정지 이미지 압축 코덱 연구 프로젝트입니다. **동
 | v0.11 실험 | [종단간 다중 스케일 신경망 리프팅](docs/AMC11.ko.md), 신규 합성 공유형에서 자체 대조군 대비 기하평균 29.07% 감소했으나 AVIF보다 큼. 기존 최소값 갱신 없음. |
 | v0.12 실험 | [인과적 확률 혼합·RGB 율–왜곡 배분](docs/AMC12.ko.md), 공개 참조 8장 중 6장 기존 최소값 갱신. 13장 신규 비교의 합계는 AVIF보다 0.24% 큼, 기하평균 16.73% 큼. 30% 목표 미달성. |
 | v0.13 실험 | [실제 사진 기반 조건부 복원](docs/AMC13.ko.md), AD13 166/168 심벌 쌍 PSNR 증가, 40 dB 기존 최소값 갱신 없음. 확대 계열 원본 분리 3장 총합 AVIF보다 20.71% 큼. 30% 미달성. |
+| v0.14 실험 | [원본 분리 벡터·독립 채널 양자화](docs/AMC14.ko.md), 기존 계열 최소 1장 0.68% 개선. 신규 4장 총합 AVIF 대비 6.84% 더 큼. 30% 미달성. |
 | 다음 단계 | 대규모 원본 분리 자연 사진으로 양자화·복원·공간/채널 조건부 엔트로피 공동 학습, 결정론적 복호화, 독립 평가. |
 
 기존 개발 이미지는 반복 실험에 사용된 데이터이므로 공인 독립 벤치마크가 아닙니다. 개인 및 상업 이미지 원본은 공개 저장소에 포함하지 않습니다. 별도로 재현 가능한 합성 벤치마크와 사용자 지정 로컬 데이터 평가를 지원합니다.
@@ -50,6 +51,8 @@ python codec/amc12_rd.py recode allocated.ar12 parent.ar12
 python codec/amc12_rd.py decode parent.ar12 decoded.png
 python codec/amc13_auto.py encode input.png restored.amc --target 40
 python codec/amc13_auto.py decode restored.amc decoded.png
+python codec/amc14_auto.py encode input.png result.amc --target 40
+python codec/amc14_auto.py decode result.amc reconstructed.png
 make benchmark
 ```
 
