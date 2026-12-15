@@ -10,6 +10,7 @@ AMC is an experimental, independent still-image codec research project. Its goal
 |---|---|
 | v0.5 | Adaptive wavelet, hierarchical entropy, palette and surface modes. Best exploratory geometric-mean file-size ratio: 0.9613 vs AVIF at RGB PSNR ≥ 40 dB, over nine development images; aggregate bytes ratio 1.0067. |
 | v0.6 | 745 additional actual encode/decode configurations across eight transform variants. No improvement over the v0.5 minimum on those nine images. Kept as an experimental branch of the codec. |
+| v0.7 experimental | [Nonlinear integer latent predictor and conditional rANS](docs/AMC7.md); early experiment, no 30% claim. |
 | Next | Nonlinear analysis/synthesis, conditional entropy, deterministic decoder, protected detail residuals and independent evaluation. |
 
 The development images were reused; these numbers are not independently validated benchmark claims. Private or commercial source images are not included in this public repository. A reproducible synthetic benchmark is provided, and independent images can be supplied locally.
@@ -28,6 +29,8 @@ python codec/amc5.py encode input.png output.amc --mode wave_mix --q 12
 python codec/amc5.py decode output.amc decoded.png
 python codec/amc6.py encode input.png experimental.amc --mode tree32 --q 10
 python codec/amc6.py decode experimental.amc decoded.png
+python codec/amc7.py encode input.png conditional.amc --mode wave_context --q 10
+python codec/amc7.py decode conditional.amc decoded.png
 make benchmark
 ```
 
