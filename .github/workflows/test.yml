@@ -17,3 +17,19 @@ jobs:
           cache: pip
       - run: python -m pip install -r requirements.txt
       - run: make test
+  mlx-cpu:
+    runs-on: macos-15
+    timeout-minutes: 10
+    env:
+      AMC11_MLX_CPU: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-mlx.txt
+      - run: python -m pip install -r requirements-mlx.txt
+      - run: python -c "import platform, mlx.core; assert platform.machine() == 'arm64'"
+      - run: make test
+      - run: python benchmarks/train11.py --backend mlx --mlx-device cpu --steps 5 --batch 2 --patch 16 --width 4 --train-count 4 --val-count 2 --out out/mlx-smoke
