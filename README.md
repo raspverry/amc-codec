@@ -1,0 +1,46 @@
+# AMC Codec — Adaptive Multiscale Image Compression
+
+[한국어 설명 (Korean)](README.ko.md) · [Research log](docs/RESEARCH.md) · [한국어 연구 기록](docs/RESEARCH.ko.md)
+
+AMC is an experimental, independent still-image codec research project. Its goal is to reduce complete file size by **at least 30% versus AVIF at equivalent quality** while preserving original image content. This is a research target, not an achieved result.
+
+## Status
+
+| Stage | Result |
+|---|---|
+| v0.5 | Adaptive wavelet, hierarchical entropy, palette and surface modes. Best exploratory geometric-mean file-size ratio: 0.9613 vs AVIF at RGB PSNR ≥ 40 dB, over nine development images; aggregate bytes ratio 1.0067. |
+| v0.6 | 745 additional actual encode/decode configurations across eight transform variants. No improvement over the v0.5 minimum on those nine images. Kept as an experimental branch of the codec. |
+| Next | Nonlinear analysis/synthesis, conditional entropy, deterministic decoder, protected detail residuals and independent evaluation. |
+
+The development images were reused; these numbers are not independently validated benchmark claims. Private or commercial source images are not included in this public repository. A reproducible synthetic benchmark is provided, and independent images can be supplied locally.
+
+## Quick start
+
+Requires Python 3.12+, a C compiler, and the dependencies in `requirements.txt`.
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+make build
+make test
+python codec/amc5.py encode input.png output.amc --mode wave_mix --q 12
+python codec/amc5.py decode output.amc decoded.png
+python codec/amc6.py encode input.png experimental.amc --mode tree32 --q 10
+python codec/amc6.py decode experimental.amc decoded.png
+make benchmark
+```
+
+Inputs and reconstructed outputs remain local; generated binary files are ignored. For private test images, use `python benchmarks/run.py --input-dir private_data --out out/private --speed 0`. The benchmark evaluates actual full file lengths and decoded RGB image quality. Default synthetic images are generated deterministically without external assets. Linux tested; macOS build commands are provided but Apple Silicon is not yet validated.
+
+## Research ground rules
+
+- Report full encoded bytes including all per-image side information and transmitted weights.
+- Use matched achievable quality, AVIF libaom speed 0 and both full and subsampled chroma for final testing; separate PSNR-based fidelity from perceptual studies.
+- Publish unsuccessful experiments, reproducible parameters and limitations.
+- Never silently generate text, product identity or other protected details in the fidelity profile.
+- Experimental reference code; only decode trusted input. No production security audit or cross-device numerical guarantee yet.
+
+## License
+
+Public research repository. A distribution/reuse license has not yet been selected; no additional license grant is implied. Third-party dependencies retain their own licenses.
