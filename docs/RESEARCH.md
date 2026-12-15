@@ -51,3 +51,17 @@ See [AMC8](AMC8.md) for derivation, format, ablations and benchmark commands. On
 ## AMC10 — joint transform, companding, and entropy learning
 
 [AMC10](AMC10.md) trains a compact 12-dimensional orthogonal transform, per-lane nonlinear companding and quantizer steps, and integrated Laplace prior in one noise-relaxed coefficient-domain objective. An interleaved integer rANS backend and same-reconstruction entropy recode were implemented. Recode reduced size in 38/53 selected files (3.18% geometric mean). Learned rotation did not improve validation relative to the frozen identity transform, and fixed learned CDFs were not selected over adaptive coding on the forced learned development streams at 40 dB. Adaptive band-step refinement improves one previous AMC minimum by 2.11%, moving the retained family to 4.69% geometric-mean saving (0.30% total saving) vs the reused earlier AVIF reference. AMC10 alone is larger by geometric mean, and all three newly generated tests remain larger than fresh AVIF speed 0. The 30% target remains unachieved; subsequent major progress requires much stronger natural-image training data, full reconstruction-aware learning, and a sufficiently capable analysis/synthesis transform.
+
+## AMC13 — learned conditional reconstruction on source-disjoint sources
+
+[AMC13](AMC13.md) trains AF13 on 2.7 million sampled pixels and AD13 on
+7.14 million nonzero wavelet coefficient samples using six source images,
+two validation sources, and three source-disjoint test images. AF13 worsens
+validation relative MSE; AD13 improves it by 0.53%. AD13 increases PSNR
+on 166/168 same-base-stream pairs, but neither learned method improves a
+40 dB minimum when full wrapper/model costs count. The expanded retained
+AMC12+13 family across seven actual images totals 177,759 vs AVIF 166,336
+bytes at the 40 dB floor. Source-disjoint three-image total is 20.71%
+larger; no 30% achievement. Training model and rate logs, Gaussian
+test-channel and reverse-water-filling verification, measured file hashes,
+negative results and partial-grid recovery limitation are published.

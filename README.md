@@ -16,7 +16,8 @@ AMC is an experimental, independent still-image codec research project. Its goal
 | v0.10 experimental | [Joint learned transform and entropy model](docs/AMC10.md), one previous minimum improved by 2.11%; retained family 4.69% smaller by geometric mean vs reused AVIF. Target not met. |
 | v0.11 experimental | [End-to-end multiscale neural lifting](docs/AMC11.md); fresh synthetic shared files 29.07% smaller geometrically than the fixed ablation, still larger than AVIF. No new family minimum. |
 | v0.12 experimental | [Causal context mixture and pixel-domain RD allocation](docs/AMC12.md); 6 of 8 previously published reference minima improve. Across 13 newly evaluated images, total bytes are 0.24% above AVIF and geometric mean 16.73% above. Target not met. |
-| Next | Natural-photo training, spatial/channel conditional entropy, deterministic decoder, protected detail residuals and independent evaluation. |
+| v0.13 experimental | [Source-disjoint learned reconstruction](docs/AMC13.md); AD13 improves PSNR on 166/168 same-symbol pairs, but no 40 dB minimum improves. Extended family total on three source-disjoint tests is 20.71% larger than AVIF. Target not met. |
+| Next | Larger source-disjoint natural-photo training, joint quantized analysis/synthesis and spatial/channel entropy, deterministic decoding and independent evaluation. |
 
 The development images were reused; these numbers are not independently validated benchmark claims. Private or commercial source images are not included in this public repository. A reproducible synthetic benchmark is provided, and independent images can be supplied locally.
 
@@ -47,10 +48,12 @@ python codec/amc11.py decode neural.amc decoded.png
 python codec/amc12_rd.py encode input.png allocated.ar12 --target 40
 python codec/amc12_rd.py recode allocated.ar12 parent.ar12
 python codec/amc12_rd.py decode parent.ar12 decoded.png
+python codec/amc13_auto.py encode input.png restored.amc --target 40
+python codec/amc13_auto.py decode restored.amc decoded.png
 make benchmark
 ```
 
-Inputs and reconstructed outputs remain local; generated binary files are ignored. For private test images, use `python benchmarks/run.py --input-dir private_data --out out/private --speed 0`. The benchmark evaluates actual full file lengths and decoded RGB image quality. Default synthetic images are generated deterministically without external assets. Linux tested; macOS build commands are provided but Apple Silicon is not yet validated.
+Inputs and reconstructed outputs remain local; generated binary files are ignored. For private test images, use `python benchmarks/run.py --input-dir private_data --out out/private --speed 0`. The benchmark evaluates actual full file lengths and decoded RGB image quality. Default synthetic images are generated deterministically without external assets. Linux reference tests and prior v0.12 Apple Silicon MLX CPU CI verified; M5 Max GPU performance and full cross-platform pixel identity have not been verified.
 
 ## Research ground rules
 

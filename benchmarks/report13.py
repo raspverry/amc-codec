@@ -14,7 +14,7 @@ def select(*v):return min([x for x in v if x],key=lambda x:x['bytes'],default=No
 def save(p,d,compact=False):p.write_text((json.dumps(d,separators=(',',':')) if compact else json.dumps(d,indent=2))+'\n')
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--af',required=True,type=Path);p.add_argument('--ad',required=True,type=Path);p.add_argument('--out',required=True,type=Path);a=p.parse_args();a.out.mkdir(exist_ok=True,parents=True)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--af',required=True,type=Path);p.add_argument('--ad',required=True,type=Path);p.add_argument('--out',required=True,type=Path);p.add_argument('--controls',type=Path);a=p.parse_args();a.out.mkdir(exist_ok=True,parents=True)
     af=json.loads((a.af/'summary.json').read_text());ad=json.loads((a.ad/'summary.json').read_text())
     assert af['speed']==ad['speed']==0 and af['targets']==ad['targets']
     ai={v['image']:v for v in af['images']};di={v['image']:v for v in ad['images']};assert set(ai)==set(di)
@@ -57,5 +57,17 @@ def main():
                     aggregates[group][str(target)][f'retained_{k}_vs_v12']=ratio((r[f'retained_{k}_bytes'],r['previous_v12_bytes']) for r in rr)
                     aggregates[group][str(target)][f'retained_{k}_vs_avif']=ratio((r[f'retained_{k}_bytes'],r['avif']['bytes']) for r in rr)
     out=dict(af_model_sha256=af['model_sha256'],ad_model_sha256=ad['model_sha256'],targets=af['targets'],modes=af['modes'],avif_speed=af['speed'],avif_version=features.version('avif'),base_candidates=points,avif_settings=sum(len(r['avif_grid']) for r in ai.values()),selected_pair_quality=pair_report,aggregates=aggregates,records=rec)
+    if a.controls is not None:
+        controls=json.loads(a.controls.read_text());extra={r['image']:r for r in controls};extension=[]
+        for r in rec:
+            if r['target']!=40:continue
+            n=r['image'];b=r['family_embedded']['bytes']
+            if n in extra:
+                z=extra[n];assert r['rgb_sha256']==z['manifest']['rgb_sha256'];other=z['selected']
+                b=min(b,other['bytes']);r['extra_amc12_control']=other
+            else:b=min(b,r['previous_v12_bytes'])
+            r['retained_extended_family_bytes']=b
+            extension.append(dict(image=n,group=r['group'],bytes=b,avif_bytes=r['avif']['bytes']))
+        out['extended_40dB_family']=dict(records=extension,aggregates={g:ratio((r['bytes'],r['avif_bytes']) for r in extension if g=='all' or r['group']==g) for g in ('all','source-disjoint','reused-v12')})
     save(a.out/'experiment13_summary_2026-12-15.json',out);print(json.dumps(dict(aggregates=aggregates,pairs=pair_report,counts=points,avif_settings=out['avif_settings']),indent=2))
 if __name__=='__main__':main()
