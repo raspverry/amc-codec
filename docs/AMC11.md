@@ -55,7 +55,7 @@ python benchmarks/experiment11.py --dataset fresh --avif --workers 3 --out out/e
 
 ### Apple Silicon training
 
-The [MLX](https://ml-explore.github.io/mlx/build/html/index.html) backend shares the CPU graph. Local Linux verification passes 25 tests and skips the MLX-specific test. The GitHub workflow adds an Apple Silicon CPU smoke job; its result must be checked separately. No M5 Max GPU speed or successful GPU run has been measured here.
+The [MLX](https://ml-explore.github.io/mlx/build/html/index.html) backend shares the CPU graph. Local Linux verification passes 25 tests and skips the MLX-specific test. The [GitHub workflow](https://github.com/raspverry/amc-codec/actions/runs/49466454048) passed the Linux reference test and the Apple Silicon ARM64 MLX CPU full-test and five-step training steps. This validates a separate MLX CPU execution, not a Metal GPU run. No M5 Max GPU speed or successful GPU run has been measured here.
 
 ```sh
 pip install -r requirements-mlx.txt

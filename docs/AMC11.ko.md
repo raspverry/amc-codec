@@ -55,7 +55,7 @@ python benchmarks/experiment11.py --dataset fresh --avif --workers 3 --out out/e
 
 ### Apple Silicon MLX
 
-[MLX](https://ml-explore.github.io/mlx/build/html/index.html) 백엔드는 CPU와 동일한 그래프를 사용한다. 로컬 Linux에서 25개 테스트가 통과했으며 MLX 전용 1개는 건너뛰었다. GitHub Actions에 Apple Silicon CPU 스모크 테스트를 추가했으며 결과는 별도 확인이 필요하다. M5 Max GPU 측정 및 실제 GPU 실행은 아직 검증되지 않았다.
+[MLX](https://ml-explore.github.io/mlx/build/html/index.html) 백엔드는 CPU와 동일한 그래프를 사용한다. 로컬 Linux에서 25개 테스트가 통과했으며 MLX 전용 1개는 건너뛰었다. [GitHub Actions](https://github.com/raspverry/amc-codec/actions/runs/49466454048)에서 Linux 전체 테스트와 Apple Silicon ARM64 MLX CPU 전체 테스트 및 5 step 학습 실행이 통과했다. MLX CPU 실행을 검증한 것이며 Metal GPU 실행이나 M5 Max GPU 성능은 아직 검증하지 않았다.
 
 ```sh
 pip install -r requirements-mlx.txt
