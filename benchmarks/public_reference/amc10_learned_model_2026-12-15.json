@@ -1,0 +1,59 @@
+{
+  "train_seed": 101061,
+  "validation_seed": 101077,
+  "train_images": 32,
+  "validation_images": 8,
+  "steps": 1400,
+  "lambda_bits": 0.1,
+  "rotation": true,
+  "model_bytes": 362,
+  "model_sha256": "ef5a1445325ff0627aac3181732d891dcfcd6e0ad9e538ad15659da5aeed2784",
+  "train": {
+    "vectors": 98400,
+    "normalized_mse": 0.04874760419312642,
+    "static_packet_bytes": 407687,
+    "model_bytes": 362,
+    "measured_static_bits_per_coefficient": 2.7621070460704606,
+    "zero_fraction": 0.6477997967479675
+  },
+  "validation": {
+    "vectors": 24600,
+    "normalized_mse": 0.05366817942355438,
+    "static_packet_bytes": 108368,
+    "model_bytes": 362,
+    "measured_static_bits_per_coefficient": 2.9368021680216803,
+    "zero_fraction": 0.6248882113821138
+  },
+  "training_trace": [
+    [
+      200,
+      0.3813492350424548
+    ],
+    [
+      400,
+      0.39521172375915165
+    ],
+    [
+      600,
+      0.3622871673400431
+    ],
+    [
+      800,
+      0.34544678418920577
+    ],
+    [
+      1000,
+      0.339707415038711
+    ],
+    [
+      1200,
+      0.3476510349377364
+    ],
+    [
+      1400,
+      0.37681895488452005
+    ]
+  ],
+  "model_base64": "KLUv/WBoAAULAIYWV0jQ0Exjm2za0nx5oJ0eis0oLI8AqVbGiRcUH/YcAKIV1jlGI3uSs56ttD5h3dREOriHUzwbUIjJnesTOiXBEXXTGVRz07YtdwpDAEEAQgBGf5tWkpDsAj87zqThm1kOwZRgkWOOtIkDXA81aubP0ZNwyemBnvCUpdEWRAJuBLXmFb/Y58c/+PArbltH64tTwU0Rvrn16C2s4pdV9i+oDE7lFd5omqN48AMMsyRwowG45Q7sckeoO/Zkkyn45CNHnoUr2MV3Z4ebIdWZZFdGOWV+vBifmXcRG0A3KFW6wZdXfcAea/I713y36oRmronnbsA5R2AUi/j14nEqjA+duriUdvJ+++wbVtdHLjnMIU4Q6l2dahOuEy2abEGrBOso40F7WrZYEpVhccQ0nMN/D3Hfff/d9w8PvncQF1qVLVkV9mQ7LNGuzFuiBTFj2OOFzcBgUSfJOEfaAs5dRgA=",
+  "training_data": "procedural generated train/validation only; no private photographs"
+}

@@ -89,3 +89,52 @@ def dec_groups(blob,sizes):
   out.append(dec(blob[p:p+l],n));p+=l
  if p!=len(blob):raise ValueError('trailing rANS bytes')
  return np.concatenate(out)
+
+
+def _interleaved_tables(freq):
+ f=np.ascontiguousarray(freq,dtype=np.uint16)
+ if f.ndim!=2 or not f.shape[0] or not f.shape[1] or f.min()<1 or not np.all(f.sum(axis=1)==4096):
+  raise ValueError('interleaved frequency tables')
+ c=np.ascontiguousarray((np.cumsum(f,axis=1,dtype=np.int64)-f).astype(np.uint16))
+ return f,c
+
+
+def enc_interleaved(ids,freq):
+ """Known per-lane CDFs, flattened symbols interleaved in fixed lane order."""
+ f,c=_interleaved_tables(freq);models,alphabet=f.shape
+ a=np.ascontiguousarray(ids,dtype=np.uint32).ravel()
+ if a.size%models or int(a.max(initial=0))>=alphabet:raise ValueError('interleaved symbol')
+ if lib is not None and hasattr(lib,'amc_rans_interleaved_encode'):
+  fn=lib.amc_rans_interleaved_encode
+  fn.argtypes=[u32,ct.c_size_t,u16,u16,ct.c_size_t,ct.c_size_t,u8,ct.c_size_t];fn.restype=ct.c_int64
+  out=np.empty(a.size*4+16,np.uint8);p=fn(a,a.size,f.ravel(),c.ravel(),models,alphabet,out,len(out))
+  if p<0:raise ValueError('interleaved encode')
+  return out[p:].tobytes()
+ x=L;tail=bytearray()
+ for i in range(a.size-1,-1,-1):
+  j,k=i%models,int(a[i]);ff,cc=int(f[j,k]),int(c[j,k])
+  while x>=((L>>12)<<8)*ff:tail.append(x&255);x>>=8
+  x=((x//ff)<<12)+x%ff+cc
+ return struct.pack('<I',x)+bytes(tail[::-1])
+
+
+def dec_interleaved(blob,n,freq):
+ f,c=_interleaved_tables(freq);models,alphabet=f.shape
+ if n<0 or n%models or len(blob)<4:raise ValueError('interleaved length')
+ lut=np.ascontiguousarray(np.stack([np.repeat(np.arange(alphabet,dtype=np.uint16),row) for row in f]))
+ ids=np.empty(n,np.uint32);src=np.frombuffer(blob,np.uint8)
+ if lib is not None and hasattr(lib,'amc_rans_interleaved_decode'):
+  fn=lib.amc_rans_interleaved_decode
+  fn.argtypes=[u8,ct.c_size_t,u32,ct.c_size_t,u16,u16,u16,ct.c_size_t,ct.c_size_t];fn.restype=ct.c_int
+  if fn(src,len(src),ids,n,f.ravel(),c.ravel(),lut.ravel(),models,alphabet):raise ValueError('interleaved decode')
+  return ids
+ x=struct.unpack_from('<I',blob)[0];p=4
+ if x<L:raise ValueError('interleaved state')
+ for i in range(n):
+  j=i%models;slot=x&4095;k=int(lut[j,slot]);ids[i]=k
+  x=int(f[j,k])*(x>>12)+slot-int(c[j,k])
+  while x<L:
+   if p>=len(blob):raise ValueError('interleaved truncated')
+   x=(x<<8)|blob[p];p+=1
+ if p!=len(blob) or x!=L:raise ValueError('interleaved state mismatch')
+ return ids
