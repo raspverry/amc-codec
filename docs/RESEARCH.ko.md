@@ -21,3 +21,15 @@
 - Tatwawadi 외 (2026), [What Matters in Practical Learned Image Compression](https://arxiv.org/abs/2605.05148). 지각 비교 결과와 PSNR 동등 비교는 서로 다르다. PICO 모델·코드 복제 없음.
 - He 외 (2026), [Enhancing learned image compression through side information autoregression](https://doi.org/10.1016/j.jvcir.2026.104863). 조건부 엔트로피 개선과 부가 정보 비용을 함께 측정하는 연구 방향의 참고 사례. 직접 재현 아님.
 - [A Theoretical Framework for Rate-Distortion Limits in Learned Image Compression](https://arxiv.org/abs/2601.09254) (2026). 가우시안 모델과 실측 비트율 구분의 참고 연구.
+
+## 공개 합성 벤치마크 — quick 탐색
+
+결정론적으로 생성한 이미지 3개, PSNR 40 dB 이상, AVIF speed 4, 실제 전체 파일 바이트:
+
+| 이미지 | AVIF | AMC5 | AMC6 |
+|---|---:|---:|---:|
+| 그라데이션 | 614 | 68 | 270 |
+| 그래픽 | 581 | 186 | 2,376 |
+| 질감 | 22,262 | 17,581 | 16,323 |
+
+실제 화질·설정은 `benchmarks/public_reference/synthetic_quick_2026-12-15.json` 참조. 작은 합성 테스트는 기능 재현용이지 독립 자연 사진 평가가 아니다. AVIF speed 0 및 더 조밀한 설정에서는 결과가 달라질 수 있다.

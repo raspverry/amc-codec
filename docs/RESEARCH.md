@@ -21,3 +21,15 @@
 - Tatwawadi et al. (2026), [What Matters in Practical Learned Image Compression](https://arxiv.org/abs/2605.05148). Perceptual comparative results are not equivalent to PSNR-matched compression; no PICO model or code is copied into AMC.
 - He et al. (2026), [Enhancing learned image compression through side information autoregression](https://doi.org/10.1016/j.jvcir.2026.104863). Motivation for charging the cost of side information and measuring conditional entropy improvements; no reproduction claim.
 - [A Theoretical Framework for Rate-Distortion Limits in Learned Image Compression](https://arxiv.org/abs/2601.09254) (2026). Motivation for using the Gaussian model as a diagnostic and distinguishing it from measured bitstreams.
+
+## Public synthetic benchmark — quick grid
+
+Three deterministic generated images, PSNR ≥40 dB, AVIF speed 4, measured complete files (bytes):
+
+| Image | AVIF | AMC5 | AMC6 |
+|---|---:|---:|---:|
+| Smooth | 614 | 68 | 270 |
+| Graphic | 581 | 186 | 2,376 |
+| Texture | 22,262 | 17,581 | 16,323 |
+
+See `benchmarks/public_reference/synthetic_quick_2026-12-15.json` for exact quality and settings. This small synthetic test is a functional reproducibility example, not the independent natural-image target. AVIF speed 0 and finer settings could change rates.

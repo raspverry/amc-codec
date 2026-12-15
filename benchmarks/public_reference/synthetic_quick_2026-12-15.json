@@ -1,0 +1,151 @@
+{
+  "psnr_floor_db": 40,
+  "avif_speed": 4,
+  "dataset": "synthetic",
+  "manifest": [
+    {
+      "image": "smooth",
+      "width": 256,
+      "height": 192,
+      "rgb_sha256": "01a8a12ae3715e312f9a2ed4519b4b63cd5110033cd45632e7ce5d91251e093e"
+    },
+    {
+      "image": "graphic",
+      "width": 256,
+      "height": 192,
+      "rgb_sha256": "3b2f34cddc93e8725ca26c170b577d23265bf6fc1fcc380c0537a155b86786d7"
+    },
+    {
+      "image": "texture",
+      "width": 256,
+      "height": 192,
+      "rgb_sha256": "600042629ee683f6f6784957d8306518d5a9e21e75b695ade5025e3d5529105b"
+    }
+  ],
+  "samples": [
+    {
+      "image": "smooth",
+      "best": {
+        "AVIF": {
+          "image": "smooth",
+          "codec": "AVIF",
+          "mode": "420",
+          "q": 65,
+          "bytes": 614,
+          "bpp": 0.09993489583333333,
+          "seconds": 0.031881747000170435,
+          "stream_sha256": "24bb3169cb874ff8898adf3fb5347b75722fd4f26c9a3e47fe4832d497c915af",
+          "psnr_db": 47.364991915800445,
+          "ssim": 0.99278400541976
+        },
+        "AMC5": {
+          "image": "smooth",
+          "codec": "AMC5",
+          "mode": "poly_palette_cat",
+          "q": 5,
+          "bytes": 68,
+          "bpp": 0.011067708333333334,
+          "seconds": 0.026533868000115035,
+          "stream_sha256": "0bc3e5de0e510be645554e0abcab07559157b610bd7e327445d9ba578c58b689",
+          "psnr_db": 68.09139878393113,
+          "ssim": 0.9998408309812156
+        },
+        "AMC6": {
+          "image": "smooth",
+          "codec": "AMC6",
+          "mode": "tree32_420",
+          "q": 80,
+          "bytes": 270,
+          "bpp": 0.0439453125,
+          "seconds": 0.0300314520000029,
+          "stream_sha256": "d0f461aa5f5f94863ba9424e1389bda8e50feb1e128e291ff5c7c846a31e1aa1",
+          "psnr_db": 45.549323622357065,
+          "ssim": 0.9946508049264497
+        }
+      }
+    },
+    {
+      "image": "graphic",
+      "best": {
+        "AVIF": {
+          "image": "graphic",
+          "codec": "AVIF",
+          "mode": "444",
+          "q": 100,
+          "bytes": 581,
+          "bpp": 0.09456380208333333,
+          "seconds": 0.11806746799993562,
+          "stream_sha256": "76c260051c5f843f7590ac3b822b1d431464a4bb3da963b541cc0e7cbda8b31b",
+          "psnr_db": 45.60150398269799,
+          "ssim": 0.9996367744322944
+        },
+        "AMC5": {
+          "image": "graphic",
+          "codec": "AMC5",
+          "mode": "palette_cat",
+          "q": 5,
+          "bytes": 186,
+          "bpp": 0.0302734375,
+          "seconds": 0.027837320000344334,
+          "stream_sha256": "e304d035a87b02ab8a8ce5394d56a4bcd8c89ddd310f8eeca56e209df9138055",
+          "psnr_db": 100.0,
+          "ssim": 1.0
+        },
+        "AMC6": {
+          "image": "graphic",
+          "codec": "AMC6",
+          "mode": "tree32_420",
+          "q": 40,
+          "bytes": 2376,
+          "bpp": 0.38671875,
+          "seconds": 0.11095032999992327,
+          "stream_sha256": "aff4d2fcdd95dea3df8cf7543f38051e5e9c6464c69c5bc1705ea1abe0d4d18f",
+          "psnr_db": 41.499638692928194,
+          "ssim": 0.9849455391396731
+        }
+      }
+    },
+    {
+      "image": "texture",
+      "best": {
+        "AVIF": {
+          "image": "texture",
+          "codec": "AVIF",
+          "mode": "420",
+          "q": 93,
+          "bytes": 22262,
+          "bpp": 3.6233723958333335,
+          "seconds": 0.3253899240003193,
+          "stream_sha256": "2faeb62c8664b1abe413e24cb426986de52d1270425a03558d0e2b06f756de4d",
+          "psnr_db": 42.39521374914677,
+          "ssim": 0.988008439319894
+        },
+        "AMC5": {
+          "image": "texture",
+          "codec": "AMC5",
+          "mode": "palette_cat",
+          "q": 20,
+          "bytes": 17581,
+          "bpp": 2.8614908854166665,
+          "seconds": 0.10051992099988638,
+          "stream_sha256": "31f53895b43608c3648a7559a3cf0a9bc48d197f6b30f730b730e5ac1dd0fc55",
+          "psnr_db": 40.185227684325184,
+          "ssim": 0.9793246846234562
+        },
+        "AMC6": {
+          "image": "texture",
+          "codec": "AMC6",
+          "mode": "tree32_420",
+          "q": 10,
+          "bytes": 16323,
+          "bpp": 2.65673828125,
+          "seconds": 0.10629980000021533,
+          "stream_sha256": "7242576e6de44ea976fe7465875ce90f34271a455975cb308d4a9bec7bd20351",
+          "psnr_db": 41.8961527948983,
+          "ssim": 0.9857653540455674
+        }
+      }
+    }
+  ],
+  "note": "Exploratory deterministic generated images; RGB PSNR floor, not exact quality matching. AVIF speed 4 and coarse quick grid; no independent photograph claim."
+}
