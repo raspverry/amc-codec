@@ -8,7 +8,7 @@ A single transform and quantizer may waste bits on images containing very differ
 
 ## Model and optimization
 
-For RGB source samples (x) and reconstructed samples (\hat{x}), the integer error (D=\sum_i(x_i-\hat{x}_i)^2) is additive over disjoint regions. If the requested RGB PSNR floor is (P) over (N=3HW) samples, the exact integer budget is
+For RGB source samples x and reconstructed samples y, the integer error `D = sum_i (x_i - y_i)^2` is additive over disjoint regions. If the requested RGB PSNR floor is P over N = 3HW samples, the exact integer budget is
 
 ```
 D <= floor(N * 255^2 * 10^(-P/10)).
@@ -46,3 +46,30 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python benchmarks/experiment8.py --inpu
 ```
 
 The test suite checks finite Pareto optimization against brute force, the exact split size on a two-color fixture, measured SSE, alpha preservation, corruption detection and nested decoding. Benchmarking uses actual complete files at RGB PSNR floors 35/40/45 dB and reports SSIM, time and leaf count. Neither PSNR nor SSIM alone proves perceptual equivalence.
+
+## Measured results — 2026-12-15
+
+Nine reused development images; fixed depth 2, minimum tile side 80, five legacy modes, q grid 4/8/12/20/32/56, local 35 dB floor. The root-only and spatial alternatives use the same available leaf candidates and full AMC8 file accounting. All 54 selected files (three quality floors × two alternatives × nine images) were independently decoded again; byte counts, SHA-256, PSNR and SSIM were verified.
+
+| RGB PSNR floor | Images improved by splitting | Geometric mean reduction vs AMC8 root only | Total bytes reduction |
+|---|---:|---:|---:|
+| 35 dB | 2/9 | 2.46% | 4.64% |
+| 40 dB | 7/9 | 7.40% | 6.04% |
+| 45 dB | 4/9 | 5.81% | 6.87% |
+
+At 40 dB: AMC8 total 369,998 bytes; its own root-only baseline 393,787. The earlier retained AMC family total is 330,567 bytes and the earlier AVIF baseline total is 330,964 bytes. AMC8 alone is 35.27% larger by geometric mean than that AVIF reference and improves **0/9** existing AMC family minima. Retaining earlier modes preserves the prior family geometric-mean saving of 4.47% (total-byte saving 0.12%); this is not a new gain. Six earlier AVIF selections used encoder speed 0 and three used speed 2; this development comparison reuses those results. The median AMC8 search time was 59.2 seconds per image under concurrent CPU workload, not a production latency measurement.
+
+Fresh AVIF libaom speed-0, full-range 4:4:4 and 4:2:0 quality sweep and threshold refinement on the three deterministic public synthetic inputs:
+
+| Synthetic image | RGB PSNR floor | AVIF bytes | AMC8 bytes | AVIF PSNR / AMC8 PSNR |
+|---|---:|---:|---:|---|
+| Smooth | 40 | 381 | 50 | 43.32 / 53.59 |
+| Graphic | 40 | 511 | 543 | 41.36 / lossless |
+| Texture | 40 | 15,125 | 15,311 | 40.28 / 41.20 |
+| Smooth | 45 | 405 | 50 | 45.22 / 53.59 |
+| Graphic | 45 | 580 | 543 | 45.60 / lossless |
+| Texture | 45 | 24,225 | 20,381 | 45.21 / 46.93 |
+
+All 18 selected AMC8 synthetic streams were independently decoded and checked. These are small generated fixtures, not natural-image generalization; the threshold comparison does not enforce exact PSNR or perceptual equivalence. The simple midpoint policy, limited leaf-mode set (notably excluding earlier palette and surface variants), coarse q grid and expensive nested complete headers may explain the gap. Ablation supports conditional spatial allocation, but the experiment **does not meet the 30% research target**.
+
+Aggregate private-development results and full public synthetic settings are in [experiment8 aggregate](../benchmarks/public_reference/experiment8_aggregate_2026-12-15.json) and [experiment8 synthetic](../benchmarks/public_reference/experiment8_synthetic_2026-12-15.json). Original private inputs, their names, streams and per-image data are not published.

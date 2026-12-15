@@ -1,0 +1,85 @@
+{
+  "depth": 2,
+  "min_side": 80,
+  "q_values": [
+    4,
+    8,
+    12,
+    20,
+    32,
+    56
+  ],
+  "modes": [
+    "wave_mix",
+    "wave_guide420",
+    "bandklt_rd",
+    "poly_mix",
+    "wave_context_adapt_420"
+  ],
+  "local_floor": 35,
+  "frontier_cap": 64,
+  "avif_speed": null,
+  "dataset": "nine reused non-independent development inputs; no source names, images or hashes published",
+  "images": 9,
+  "selected_actual_stream_count": 54,
+  "median_search_seconds": 59.170097928999894,
+  "thresholds": {
+    "35": {
+      "root_bytes_total": 247276,
+      "spatial_bytes_total": 235811,
+      "spatial_wins_vs_root": 2,
+      "spatial_vs_root_geomean_ratio": 0.975375975504581,
+      "spatial_vs_root_total_ratio": 0.9536348048334654,
+      "spatial_psnr_min": 35.08020467363957,
+      "spatial_psnr_max": 42.110676433423954,
+      "spatial_ssim_mean": 0.9629084143415472,
+      "spatial_leaf_count": {
+        "3": 2,
+        "1": 7
+      }
+    },
+    "40": {
+      "root_bytes_total": 393787,
+      "spatial_bytes_total": 369998,
+      "spatial_wins_vs_root": 7,
+      "spatial_vs_root_geomean_ratio": 0.9259852454771558,
+      "spatial_vs_root_total_ratio": 0.9395891687638241,
+      "spatial_psnr_min": 40.14757497365614,
+      "spatial_psnr_max": 42.110676433423954,
+      "spatial_ssim_mean": 0.980828075319407,
+      "spatial_leaf_count": {
+        "3": 3,
+        "4": 1,
+        "2": 3,
+        "1": 2
+      },
+      "previous_AVIF_speed_counts": {
+        "2": 3,
+        "0": 6
+      },
+      "previous_AVIF_bytes_total": 330964,
+      "previous_family_bytes_total": 330567,
+      "AMC8_vs_previous_AVIF_geomean_ratio": 1.3527054161647334,
+      "AMC8_vs_previous_AVIF_total_ratio": 1.1179403197930893,
+      "AMC8_new_family_wins": 0,
+      "retained_family_vs_previous_AVIF_geomean_ratio": 0.9553165013887448,
+      "retained_family_vs_previous_AVIF_total_ratio": 0.9988004737675397
+    },
+    "45": {
+      "root_bytes_total": 631951,
+      "spatial_bytes_total": 588530,
+      "spatial_wins_vs_root": 4,
+      "spatial_vs_root_geomean_ratio": 0.9418861956386418,
+      "spatial_vs_root_total_ratio": 0.9312905589199163,
+      "spatial_psnr_min": 45.078878872705765,
+      "spatial_psnr_max": 54.75215454223681,
+      "spatial_ssim_mean": 0.9908067787365583,
+      "spatial_leaf_count": {
+        "4": 2,
+        "3": 2,
+        "1": 5
+      }
+    }
+  },
+  "note": "AVIF reference is reused from v0.5 (selected encoder speed counts: {2: 3, 0: 6}); no fresh AVIF comparison for these nine. PSNR floor, not exact perceptual match. Fresh speed-0 AVIF measurements on deterministic synthetic inputs are in the separate public JSON."
+}
