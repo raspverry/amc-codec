@@ -11,6 +11,7 @@ AMC는 독립 정지 이미지 압축 코덱 연구 프로젝트입니다. **동
 | v0.5 | 적응형 웨이블릿, 계층 확률 및 팔레트·표면 모드. 개발 이미지 9개에서 RGB PSNR 40 dB 이상을 기준으로 AVIF 대비 기하평균 용량 비율 0.9613, 총합 용량 비율 1.0067. |
 | v0.6 | 적응형 변환 8종, 추가 실제 인코딩·디코딩 설정 745개. 동일 9개 이미지에서 v0.5 최저 용량을 이기지 못해 실험용으로 보존. |
 | v0.7 실험 | [비선형 정수 잠재 예측 및 조건부 rANS](docs/AMC7.ko.md), 초기 실험으로 30% 달성 주장 없음. |
+| v0.8 실험 | [공간 적응형 율–왜곡 경쟁](docs/AMC8.ko.md), 실제 바이트·SSE, 분할 및 쌍선형 잔차 모드. |
 | 다음 단계 | 비선형 분석·합성, 조건부 엔트로피 모델, 결정론적 복호화, 보호 영역 잔차, 독립 평가. |
 
 기존 개발 이미지는 반복 실험에 사용된 데이터이므로 공인 독립 벤치마크가 아닙니다. 개인 및 상업 이미지 원본은 공개 저장소에 포함하지 않습니다. 별도로 재현 가능한 합성 벤치마크와 사용자 지정 로컬 데이터 평가를 지원합니다.
@@ -31,6 +32,8 @@ python codec/amc6.py encode input.png experimental.amc --mode tree32 --q 10
 python codec/amc6.py decode experimental.amc decoded.png
 python codec/amc7.py encode input.png conditional.amc --mode wave_context --q 10
 python codec/amc7.py decode conditional.amc decoded.png
+python codec/amc8.py encode input.png spatial.amc --psnr 40 --depth 2
+python codec/amc8.py decode spatial.amc decoded.png
 make benchmark
 ```
 
