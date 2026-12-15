@@ -33,3 +33,9 @@ Three deterministic generated images, PSNR ≥40 dB, AVIF speed 4, measured comp
 | Texture | 22,262 | 17,581 | 16,323 |
 
 See `benchmarks/public_reference/synthetic_quick_2026-12-15.json` for exact quality and settings. This small synthetic test is a functional reproducibility example, not the independent natural-image target. AVIF speed 0 and finer settings could change rates.
+
+## AMC7 — conditional integer latent experiment
+
+375 measured encode/decode settings, 275 meeting RGB PSNR ≥40 dB. On the same nine reused development images, AMC7 improved the existing minimum size on 2/9 images. With previous modes retained, the geometric mean size ratio to the earlier AVIF baseline is **0.95532** (4.47% smaller), and total size ratio is **0.99880** (0.12% smaller). All nine selected AMC7 streams were independently re-decoded and checked for exact recorded byte counts, SHA-256, PSNR and SSIM. Quality floor comparisons are not exact perceptual matches.
+
+The identical-reconstruction experiment isolates the new context/predictor packet overhead: 5/27 wins and geometric mean ratio 1.00247 versus v0.5 wave_mix, so the new exact-symbol coder is not broadly better yet. The two family-minimum improvements came from adaptive quantization variants; the attribution to specific predictor or entropy mechanisms is not established. No neural-network training or 30% result. Aggregate data only, per-image private inputs excluded.

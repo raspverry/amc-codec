@@ -1,0 +1,15 @@
+{
+  "note": "Exploratory reused development set; no source image, filenames or private raw data published. AVIF/v0.5 references reused from earlier verified tests. RGB PSNR floor 40 dB; coarse settings, not exact matched or rated perception.",
+  "selected_streams_verified": 9,
+  "new_settings": 375,
+  "qualifying_settings": 275,
+  "improvements_vs_v05": 2,
+  "family_geomean_ratio_vs_AVIF": 0.9553165013887448,
+  "family_total_ratio_vs_AVIF": 0.9988004737675397,
+  "amc7_only_geomean_ratio_vs_AVIF": 1.498116050537381,
+  "same_reconstruction_ablations": 27,
+  "same_reconstruction_wins": 5,
+  "same_reconstruction_geomean_ratio": 1.0024743090910406,
+  "target_ratio": 0.7,
+  "remaining_relative_reduction": 0.26725854836338625
+}
