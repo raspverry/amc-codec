@@ -44,10 +44,18 @@ def symbol_packet(k,o):
     return min(options,key=len)
 
 
-def read_symbol(z,shape,o):
+def read_symbol(z,shape,o,parent=None):
     tag=z[0]
     if tag==1:return amc8.unpack_z(z[1:],shape,'<i2').astype(np.int32)
     if tag==3:return ctx12.decode(z[1:],shape,[o]*3)
+    if tag==4:
+        if parent is None:raise ValueError('AR12 missing parent')
+        return ctx12.decode(z[1:],shape,[o]*3,parent)
+    if tag==5:
+        if parent is None:raise ValueError('AR12 missing parent')
+        k,p=a5.unpack(z,1,shape,[o]*3,parent)
+        if p!=len(z):raise ValueError('AR12 parent trailing')
+        return k
     if tag not in (0,2) or tag==2 and o!=0:raise ValueError('AR12 packet')
     k,p=a5.unpack(z,1,shape,[o]*3)
     if p!=len(z):raise ValueError('AR12 packet trailing')
@@ -162,15 +170,51 @@ def encode(x,target=40.,stats=None,entropy=True):
     return blob
 
 
-def decode(b):
+def scaled_parent(previous,shape,s,r):
+    """Express parent quantized coefficients in current integer step units.
+    Ratios are exactly 2/2, 3/2, 5/2. Round signed magnitudes symmetrically.
+    """
+    if previous is None:return None
+    k,ps,pr=previous;num=np.array([2,(2,3,5)[pr],(2,3,5)[pr]],np.int64)*ps
+    den=np.array([2,(2,3,5)[r],(2,3,5)[r]],np.int64)*s
+    p=np.stack([a4.parent_map(k[i],shape) for i in range(3)]).astype(np.int64)
+    v=p*num[:,None,None];d=den[:,None,None]
+    return (np.sign(v)*((abs(v)+d//2)//d)).astype(np.int32)
+
+
+def recode(b,stats=None):
+    """New same-symbol parent-conditioned alternatives; never enlarge."""
     magic,w,h,c,m,q,lev,nb,crc=HEAD.unpack_from(b);body=b[HEAD.size:]
     if magic!=b'AR12' or not 1<=w*h<=a1.MAX_PIXELS or c not in (3,4) or m or q or lev!=4 or len(body)!=nb or zlib.crc32(body)!=crc:raise ValueError('AR12 header')
-    a=np.zeros((h,w,3),np.float64);p=0
+    parents={};parts=[];p=0;improvements=0;trials=0
     for o,sy,sx,l in a1.bands(h,w,4):
         z,p=a3._take(body,p)
         if len(z)<3 or z[0] not in STEPS or z[1]>=len(RATIOS):raise ValueError('AR12 step')
-        sh=a[sy,sx].shape[:2];k=read_symbol(z[2:],(3,*sh),o)
-        a[sy,sx]=k.transpose(1,2,0)*quantstep(z[0],z[1])
+        sh=(sy.stop-sy.start,sx.stop-sx.start);par=scaled_parent(parents.get(o),sh,z[0],z[1])
+        k=read_symbol(z[2:],(3,*sh),o,par);parents[o]=(k,z[0],z[1]);new=z
+        if par is not None:
+            opts=[z,z[:2]+b'\x05'+a5.pack(k,[o]*3,par,predict=True)]
+            v=ctx12.best(k,[o]*3,par)
+            if v is not None:opts.append(z[:2]+b'\x04'+v)
+            new=min(opts,key=len);trials+=len(opts)-1
+            if len(new)<len(z):improvements+=1
+        parts.append(a3._len(new))
+    if c==4:parts.append(body[p:])
+    elif p!=len(body):raise ValueError('AR12 trailing')
+    body=b''.join(parts);result=HEAD.pack(magic,w,h,c,m,q,lev,len(body),zlib.crc32(body))+body
+    if stats is not None:stats.update(parent_trials=trials,parent_improved_bands=improvements)
+    return result if len(result)<len(b) else b
+
+
+def decode(b):
+    magic,w,h,c,m,q,lev,nb,crc=HEAD.unpack_from(b);body=b[HEAD.size:]
+    if magic!=b'AR12' or not 1<=w*h<=a1.MAX_PIXELS or c not in (3,4) or m or q or lev!=4 or len(body)!=nb or zlib.crc32(body)!=crc:raise ValueError('AR12 header')
+    a=np.zeros((h,w,3),np.float64);p=0;parents={}
+    for o,sy,sx,l in a1.bands(h,w,4):
+        z,p=a3._take(body,p)
+        if len(z)<3 or z[0] not in STEPS or z[1]>=len(RATIOS):raise ValueError('AR12 step')
+        sh=a[sy,sx].shape[:2];par=scaled_parent(parents.get(o),sh,z[0],z[1]);k=read_symbol(z[2:],(3,*sh),o,par)
+        parents[o]=(k,z[0],z[1]);a[sy,sx]=k.transpose(1,2,0)*quantstep(z[0],z[1])
     y=a10.synth(a)
     if c==4:y=np.concatenate((y,amc8.unpack_z(body[p:],(h,w,1),'u1')),-1)
     elif p!=len(body):raise ValueError('AR12 trailing')
@@ -179,11 +223,12 @@ def decode(b):
 
 def cli():
     p=argparse.ArgumentParser(description=__doc__);s=p.add_subparsers(dest='op',required=True)
-    for op in ('encode','decode'):
+    for op in ('encode','decode','recode'):
         a=s.add_parser(op);a.add_argument('input',type=Path);a.add_argument('output',type=Path)
         if op=='encode':a.add_argument('--target',type=float,default=40)
     a=p.parse_args()
     if a.op=='encode':
         im=Image.open(a.input);x=np.asarray(im.convert('RGBA' if 'A' in im.getbands() else 'RGB'));a.output.write_bytes(encode(x,a.target))
-    else:Image.fromarray(decode(a.input.read_bytes())).save(a.output)
+    elif a.op=='decode':Image.fromarray(decode(a.input.read_bytes())).save(a.output)
+    else:a.output.write_bytes(recode(a.input.read_bytes()))
 if __name__=='__main__':cli()

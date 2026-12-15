@@ -21,3 +21,5 @@ local_data/
 *.zip
 *.npz
 *.npy
+
+*.ar12

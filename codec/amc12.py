@@ -1,7 +1,8 @@
 """AMC12 exact-reconstruction adaptive context recoder and standalone decoder.
 
-Three new magic values distinguish wave (AW12), AMC10 transform (AM12), and
-AMC11 neural-lifting (AL12). Legacy files remain decodable by legacy decoders.
+New magic values distinguish wave (AW12), AMC10 transform (AM12), AMC11
+neural-lifting (AL12), and pixel-domain band allocation (AR12). Legacy
+files remain decodable by their legacy decoders.
 No embedded source image or external codec. Shared AL12 requires its model.
 """
 import argparse,hashlib,zlib
@@ -187,6 +188,9 @@ def recode(blob,external_model=None,stats=None,mosaic=True):
     """New format only if strictly smaller; otherwise return original."""
     if stats is None:stats={}
     magic=blob[:4]
+    if magic==b'AR12':
+        import amc12_rd
+        return amc12_rd.recode(blob,stats)
     if magic in (b'AMC5',b'AW12'):result=walk_wave(blob,True,stats,mosaic)
     elif magic in (b'AM10',b'AM12'):result=walk10(blob,True,stats,mosaic)
     elif magic in (b'AM11',b'AL12'):result=walk11(blob,external_model,True,stats,mosaic)

@@ -15,6 +15,7 @@ AMC is an experimental, independent still-image codec research project. Its goal
 | v0.9 experimental | [Learned nonlinear predictive lifting](docs/AMC9.md), trained rate-proxy model reduces full files by 11.16% versus the first learned model, but is still larger than analytic and AVIF baselines. No new family minimum. |
 | v0.10 experimental | [Joint learned transform and entropy model](docs/AMC10.md), one previous minimum improved by 2.11%; retained family 4.69% smaller by geometric mean vs reused AVIF. Target not met. |
 | v0.11 experimental | [End-to-end multiscale neural lifting](docs/AMC11.md); fresh synthetic shared files 29.07% smaller geometrically than the fixed ablation, still larger than AVIF. No new family minimum. |
+| v0.12 experimental | [Causal context mixture and pixel-domain RD allocation](docs/AMC12.md); 6 of 8 previously published reference minima improve. Across 13 newly evaluated images, total bytes are 0.24% above AVIF and geometric mean 16.73% above. Target not met. |
 | Next | Natural-photo training, spatial/channel conditional entropy, deterministic decoder, protected detail residuals and independent evaluation. |
 
 The development images were reused; these numbers are not independently validated benchmark claims. Private or commercial source images are not included in this public repository. A reproducible synthetic benchmark is provided, and independent images can be supplied locally.
@@ -43,6 +44,9 @@ python codec/amc10.py encode input.png joint.amc --mode hybrid --calibrate --ada
 python codec/amc10.py decode joint.amc decoded.png
 python codec/amc11.py encode input.png neural.amc --q 6 --model benchmarks/public_reference/amc11_learned_model_2026-12-15.json
 python codec/amc11.py decode neural.amc decoded.png
+python codec/amc12_rd.py encode input.png allocated.ar12 --target 40
+python codec/amc12_rd.py recode allocated.ar12 parent.ar12
+python codec/amc12_rd.py decode parent.ar12 decoded.png
 make benchmark
 ```
 

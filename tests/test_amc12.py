@@ -74,6 +74,7 @@ class AMC12Tests(unittest.TestCase):
         self.assertLessEqual(trace['optimized_tree_bytes'],trace['initial_tree_bytes'])
         self.assertLessEqual(trace['post_entropy_tree'],trace['pre_entropy_tree'])
         np.testing.assert_array_equal(y[...,3],x[...,3])
+        z=amc12_rd.recode(b);self.assertLessEqual(len(z),len(b));np.testing.assert_array_equal(amc12.decode(z),y)
         np.testing.assert_allclose(amc3.C.T@amc3.C,np.eye(3),atol=1e-12)
         # Independent inverse transform verifies cross-band additivity and
         # the quadratic replacement identity for the linear synthesis.
