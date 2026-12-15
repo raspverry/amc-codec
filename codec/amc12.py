@@ -55,7 +55,7 @@ def read_wave_packet(body,pos,shape,g,par,rec,stats,mosaic):
     return k,pos,p
 
 
-def walk_wave(b,rec=False,stats=None,mosaic=True):
+def walk_wave(b,rec=False,stats=None,mosaic=True,dequant=None):
     magic,w,h,c,m,q,pf,nb,crc=a5.HEAD.unpack_from(b);z=b[a5.HEAD.size:]
     if magic not in (b'AMC5',b'AW12') or not 1<=w*h<=a1.MAX_PIXELS or c not in (3,4) or m>=len(a5.MODES) or not 1<=q<=255 or pf not in (0,1) or nb!=len(z) or zlib.crc32(z)!=crc:raise ValueError('wave header')
     mode=a5.MODES[m]
@@ -74,7 +74,9 @@ def walk_wave(b,rec=False,stats=None,mosaic=True):
             if o==0:
                 if f==1:k=np.cumsum(np.cumsum(k,axis=0,dtype=np.int32),axis=1,dtype=np.int32)
                 elif f!=0:raise ValueError('LL mode')
-            a[sy,sx]=k*a4.wstep(q,i,o,l,sub,pf);parents[o]=k
+            step=a4.wstep(q,i,o,l,sub,pf)
+            a[sy,sx]=k*step if dequant is None or o==0 else dequant(i,o,l,k,pm,step,mode)
+            parents[o]=k
         a=a4.wave(a,inverse=True)
         out.append((a5.guide420(a,out[0],h,w,pf) if mode.startswith('wave_guide') else a3.up420(a,h,w)) if sub and i else a)
     rgb=np.clip(np.rint(np.stack(out,-1)@C+128),0,255).astype(np.uint8)

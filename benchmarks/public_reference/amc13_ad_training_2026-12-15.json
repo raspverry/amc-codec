@@ -1,0 +1,1430 @@
+{
+  "manifest": {
+    "train": [
+      {
+        "name": "coffee.png",
+        "git_blob_sha": "f8350bf7e6e22734667f8c86fd230a741370fbcb",
+        "file_sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+        "rgb_sha256": "a6de34c54d4d61de4ee0a93a3801504eb4ca088030cce9d081b860c38a67f813",
+        "shape": [
+          256,
+          384,
+          3
+        ]
+      },
+      {
+        "name": "chelsea.png",
+        "git_blob_sha": "fae212d2befa8926f05d7cf06c799f06b81545ab",
+        "file_sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+        "rgb_sha256": "cb789e8a65efdc507924c802140f36ac5a193f2927fac353b24a2a250ba0e691",
+        "shape": [
+          255,
+          384,
+          3
+        ]
+      },
+      {
+        "name": "brick.png",
+        "git_blob_sha": "79941ecd6605663c653e03c85b4ca7e59b3c4412",
+        "file_sha256": "7966caf324f6ba843118d98f7a07746d22f6a343430add0233eca5f6eaaa8fcf",
+        "rgb_sha256": "3d4786ea435aa4c52dbe79b9abfcb60fd56074fcc8c7ae45757e6303886fb93c",
+        "shape": [
+          384,
+          384,
+          3
+        ]
+      },
+      {
+        "name": "grass.png",
+        "git_blob_sha": "ad94f989fb34add3e83a98f2232971106a69afda",
+        "file_sha256": "b6b6022426b38936c43a4ac09635cd78af074e90f42ffa8227ac8b7452d39f89",
+        "rgb_sha256": "9aa69859734b4fe9c1f75b612d41b0798b9e852115f84bdb502ea95ea4de92c5",
+        "shape": [
+          384,
+          384,
+          3
+        ]
+      },
+      {
+        "name": "gravel.png",
+        "git_blob_sha": "bfc8579aea31cb7728fcd3fcfdfb6a9da9759bec",
+        "file_sha256": "c48615b451bf1e606fbd72c0aa9f8cc0f068ab7111ef7d93bb9b0f2586440c12",
+        "rgb_sha256": "82c13184758bfc84ca2c0ee81642f748da2c72782638312e148357b985847512",
+        "shape": [
+          384,
+          384,
+          3
+        ]
+      },
+      {
+        "name": "hubble_deep_field.jpg",
+        "git_blob_sha": "50c1b81aea1d565d78741387b5279bbed0ba4ce8",
+        "file_sha256": "3a19c5dd8a927a9334bb1229a6d63711b1c0c767fb27e2286e7c84a3e2c2f5f4",
+        "rgb_sha256": "11c9679333851cd6a833eeed23fe9a4573e1b97d7edcc689ae9ff3f30406c0ae",
+        "shape": [
+          335,
+          384,
+          3
+        ]
+      }
+    ],
+    "validation": [
+      {
+        "name": "rocket.jpg",
+        "git_blob_sha": "32bdd33960c60d012fc71b5fd80a7ccc24d3b906",
+        "file_sha256": "c2dd0de7c538df8d111e479619b129464d0269d0ae5fd18ca91d33a7fdfea95c",
+        "rgb_sha256": "892a34a7e7b0cad00896c25fc2e519e3758c9e630cdccc3f0e13f4042e741569",
+        "shape": [
+          256,
+          384,
+          3
+        ]
+      },
+      {
+        "name": "moon.png",
+        "git_blob_sha": "6a6f077e78df2b0e759f14e68bae31c8ad62f06f",
+        "file_sha256": "78739619d11f7eb9c165bb5d2efd4772cee557812ec847532dbb1d92ef71f577",
+        "rgb_sha256": "975846c0e42c33905c6211f497ecc6f1e15cb0172fb595663da2ed8e91cfda71",
+        "shape": [
+          384,
+          384,
+          3
+        ]
+      }
+    ],
+    "test_source_git_blobs": {
+      "astronaut.png": "834cda0012478c5edc8d43bade96d315dedeaab4",
+      "camera.png": "cdb3405d0086639638a13a2c72bfb646060180e2",
+      "coins.png": "f0bebd64c6d8695b90b7a89b236f97947a009f29"
+    }
+  },
+  "q": [
+    4,
+    8,
+    12,
+    18,
+    28,
+    40
+  ],
+  "modes": [
+    "wave_mix",
+    "wave_adapt",
+    "wave_mix_420"
+  ],
+  "train_trace": [
+    {
+      "image": "coffee.png",
+      "q": 4,
+      "mode": "wave_mix",
+      "symbols": 114967
+    },
+    {
+      "image": "coffee.png",
+      "q": 4,
+      "mode": "wave_adapt",
+      "symbols": 118381
+    },
+    {
+      "image": "coffee.png",
+      "q": 4,
+      "mode": "wave_mix_420",
+      "symbols": 82550
+    },
+    {
+      "image": "coffee.png",
+      "q": 8,
+      "mode": "wave_mix",
+      "symbols": 73463
+    },
+    {
+      "image": "coffee.png",
+      "q": 8,
+      "mode": "wave_adapt",
+      "symbols": 77312
+    },
+    {
+      "image": "coffee.png",
+      "q": 8,
+      "mode": "wave_mix_420",
+      "symbols": 58930
+    },
+    {
+      "image": "coffee.png",
+      "q": 12,
+      "mode": "wave_mix",
+      "symbols": 54601
+    },
+    {
+      "image": "coffee.png",
+      "q": 12,
+      "mode": "wave_adapt",
+      "symbols": 58141
+    },
+    {
+      "image": "coffee.png",
+      "q": 12,
+      "mode": "wave_mix_420",
+      "symbols": 46262
+    },
+    {
+      "image": "coffee.png",
+      "q": 18,
+      "mode": "wave_mix",
+      "symbols": 39539
+    },
+    {
+      "image": "coffee.png",
+      "q": 18,
+      "mode": "wave_adapt",
+      "symbols": 42425
+    },
+    {
+      "image": "coffee.png",
+      "q": 18,
+      "mode": "wave_mix_420",
+      "symbols": 34916
+    },
+    {
+      "image": "coffee.png",
+      "q": 28,
+      "mode": "wave_mix",
+      "symbols": 26323
+    },
+    {
+      "image": "coffee.png",
+      "q": 28,
+      "mode": "wave_adapt",
+      "symbols": 28780
+    },
+    {
+      "image": "coffee.png",
+      "q": 28,
+      "mode": "wave_mix_420",
+      "symbols": 23935
+    },
+    {
+      "image": "coffee.png",
+      "q": 40,
+      "mode": "wave_mix",
+      "symbols": 17750
+    },
+    {
+      "image": "coffee.png",
+      "q": 40,
+      "mode": "wave_adapt",
+      "symbols": 19954
+    },
+    {
+      "image": "coffee.png",
+      "q": 40,
+      "mode": "wave_mix_420",
+      "symbols": 16511
+    },
+    {
+      "image": "chelsea.png",
+      "q": 4,
+      "mode": "wave_mix",
+      "symbols": 77166
+    },
+    {
+      "image": "chelsea.png",
+      "q": 4,
+      "mode": "wave_adapt",
+      "symbols": 78939
+    },
+    {
+      "image": "chelsea.png",
+      "q": 4,
+      "mode": "wave_mix_420",
+      "symbols": 64258
+    },
+    {
+      "image": "chelsea.png",
+      "q": 8,
+      "mode": "wave_mix",
+      "symbols": 46883
+    },
+    {
+      "image": "chelsea.png",
+      "q": 8,
+      "mode": "wave_adapt",
+      "symbols": 48891
+    },
+    {
+      "image": "chelsea.png",
+      "q": 8,
+      "mode": "wave_mix_420",
+      "symbols": 43019
+    },
+    {
+      "image": "chelsea.png",
+      "q": 12,
+      "mode": "wave_mix",
+      "symbols": 34286
+    },
+    {
+      "image": "chelsea.png",
+      "q": 12,
+      "mode": "wave_adapt",
+      "symbols": 36269
+    },
+    {
+      "image": "chelsea.png",
+      "q": 12,
+      "mode": "wave_mix_420",
+      "symbols": 32277
+    },
+    {
+      "image": "chelsea.png",
+      "q": 18,
+      "mode": "wave_mix",
+      "symbols": 24096
+    },
+    {
+      "image": "chelsea.png",
+      "q": 18,
+      "mode": "wave_adapt",
+      "symbols": 25963
+    },
+    {
+      "image": "chelsea.png",
+      "q": 18,
+      "mode": "wave_mix_420",
+      "symbols": 23081
+    },
+    {
+      "image": "chelsea.png",
+      "q": 28,
+      "mode": "wave_mix",
+      "symbols": 15471
+    },
+    {
+      "image": "chelsea.png",
+      "q": 28,
+      "mode": "wave_adapt",
+      "symbols": 17018
+    },
+    {
+      "image": "chelsea.png",
+      "q": 28,
+      "mode": "wave_mix_420",
+      "symbols": 15001
+    },
+    {
+      "image": "chelsea.png",
+      "q": 40,
+      "mode": "wave_mix",
+      "symbols": 10202
+    },
+    {
+      "image": "chelsea.png",
+      "q": 40,
+      "mode": "wave_adapt",
+      "symbols": 11502
+    },
+    {
+      "image": "chelsea.png",
+      "q": 40,
+      "mode": "wave_mix_420",
+      "symbols": 10019
+    },
+    {
+      "image": "brick.png",
+      "q": 4,
+      "mode": "wave_mix",
+      "symbols": 59179
+    },
+    {
+      "image": "brick.png",
+      "q": 4,
+      "mode": "wave_adapt",
+      "symbols": 61438
+    },
+    {
+      "image": "brick.png",
+      "q": 4,
+      "mode": "wave_mix_420",
+      "symbols": 59179
+    },
+    {
+      "image": "brick.png",
+      "q": 8,
+      "mode": "wave_mix",
+      "symbols": 38072
+    },
+    {
+      "image": "brick.png",
+      "q": 8,
+      "mode": "wave_adapt",
+      "symbols": 40467
+    },
+    {
+      "image": "brick.png",
+      "q": 8,
+      "mode": "wave_mix_420",
+      "symbols": 38072
+    },
+    {
+      "image": "brick.png",
+      "q": 12,
+      "mode": "wave_mix",
+      "symbols": 30993
+    },
+    {
+      "image": "brick.png",
+      "q": 12,
+      "mode": "wave_adapt",
+      "symbols": 32704
+    },
+    {
+      "image": "brick.png",
+      "q": 12,
+      "mode": "wave_mix_420",
+      "symbols": 30993
+    },
+    {
+      "image": "brick.png",
+      "q": 18,
+      "mode": "wave_mix",
+      "symbols": 25381
+    },
+    {
+      "image": "brick.png",
+      "q": 18,
+      "mode": "wave_adapt",
+      "symbols": 26519
+    },
+    {
+      "image": "brick.png",
+      "q": 18,
+      "mode": "wave_mix_420",
+      "symbols": 25381
+    },
+    {
+      "image": "brick.png",
+      "q": 28,
+      "mode": "wave_mix",
+      "symbols": 19774
+    },
+    {
+      "image": "brick.png",
+      "q": 28,
+      "mode": "wave_adapt",
+      "symbols": 20411
+    },
+    {
+      "image": "brick.png",
+      "q": 28,
+      "mode": "wave_mix_420",
+      "symbols": 19774
+    },
+    {
+      "image": "brick.png",
+      "q": 40,
+      "mode": "wave_mix",
+      "symbols": 14956
+    },
+    {
+      "image": "brick.png",
+      "q": 40,
+      "mode": "wave_adapt",
+      "symbols": 15539
+    },
+    {
+      "image": "brick.png",
+      "q": 40,
+      "mode": "wave_mix_420",
+      "symbols": 14956
+    },
+    {
+      "image": "grass.png",
+      "q": 4,
+      "mode": "wave_mix",
+      "symbols": 138565
+    },
+    {
+      "image": "grass.png",
+      "q": 4,
+      "mode": "wave_adapt",
+      "symbols": 138372
+    },
+    {
+      "image": "grass.png",
+      "q": 4,
+      "mode": "wave_mix_420",
+      "symbols": 138565
+    },
+    {
+      "image": "grass.png",
+      "q": 8,
+      "mode": "wave_mix",
+      "symbols": 130048
+    },
+    {
+      "image": "grass.png",
+      "q": 8,
+      "mode": "wave_adapt",
+      "symbols": 129389
+    },
+    {
+      "image": "grass.png",
+      "q": 8,
+      "mode": "wave_mix_420",
+      "symbols": 130048
+    },
+    {
+      "image": "grass.png",
+      "q": 12,
+      "mode": "wave_mix",
+      "symbols": 121518
+    },
+    {
+      "image": "grass.png",
+      "q": 12,
+      "mode": "wave_adapt",
+      "symbols": 120552
+    },
+    {
+      "image": "grass.png",
+      "q": 12,
+      "mode": "wave_mix_420",
+      "symbols": 121518
+    },
+    {
+      "image": "grass.png",
+      "q": 18,
+      "mode": "wave_mix",
+      "symbols": 108370
+    },
+    {
+      "image": "grass.png",
+      "q": 18,
+      "mode": "wave_adapt",
+      "symbols": 107370
+    },
+    {
+      "image": "grass.png",
+      "q": 18,
+      "mode": "wave_mix_420",
+      "symbols": 108370
+    },
+    {
+      "image": "grass.png",
+      "q": 28,
+      "mode": "wave_mix",
+      "symbols": 88981
+    },
+    {
+      "image": "grass.png",
+      "q": 28,
+      "mode": "wave_adapt",
+      "symbols": 88356
+    },
+    {
+      "image": "grass.png",
+      "q": 28,
+      "mode": "wave_mix_420",
+      "symbols": 88981
+    },
+    {
+      "image": "grass.png",
+      "q": 40,
+      "mode": "wave_mix",
+      "symbols": 70498
+    },
+    {
+      "image": "grass.png",
+      "q": 40,
+      "mode": "wave_adapt",
+      "symbols": 70599
+    },
+    {
+      "image": "grass.png",
+      "q": 40,
+      "mode": "wave_mix_420",
+      "symbols": 70498
+    },
+    {
+      "image": "gravel.png",
+      "q": 4,
+      "mode": "wave_mix",
+      "symbols": 134539
+    },
+    {
+      "image": "gravel.png",
+      "q": 4,
+      "mode": "wave_adapt",
+      "symbols": 134144
+    },
+    {
+      "image": "gravel.png",
+      "q": 4,
+      "mode": "wave_mix_420",
+      "symbols": 134539
+    },
+    {
+      "image": "gravel.png",
+      "q": 8,
+      "mode": "wave_mix",
+      "symbols": 121927
+    },
+    {
+      "image": "gravel.png",
+      "q": 8,
+      "mode": "wave_adapt",
+      "symbols": 121109
+    },
+    {
+      "image": "gravel.png",
+      "q": 8,
+      "mode": "wave_mix_420",
+      "symbols": 121927
+    },
+    {
+      "image": "gravel.png",
+      "q": 12,
+      "mode": "wave_mix",
+      "symbols": 109335
+    },
+    {
+      "image": "gravel.png",
+      "q": 12,
+      "mode": "wave_adapt",
+      "symbols": 108329
+    },
+    {
+      "image": "gravel.png",
+      "q": 12,
+      "mode": "wave_mix_420",
+      "symbols": 109335
+    },
+    {
+      "image": "gravel.png",
+      "q": 18,
+      "mode": "wave_mix",
+      "symbols": 92103
+    },
+    {
+      "image": "gravel.png",
+      "q": 18,
+      "mode": "wave_adapt",
+      "symbols": 91638
+    },
+    {
+      "image": "gravel.png",
+      "q": 18,
+      "mode": "wave_mix_420",
+      "symbols": 92103
+    },
+    {
+      "image": "gravel.png",
+      "q": 28,
+      "mode": "wave_mix",
+      "symbols": 70089
+    },
+    {
+      "image": "gravel.png",
+      "q": 28,
+      "mode": "wave_adapt",
+      "symbols": 70360
+    },
+    {
+      "image": "gravel.png",
+      "q": 28,
+      "mode": "wave_mix_420",
+      "symbols": 70089
+    },
+    {
+      "image": "gravel.png",
+      "q": 40,
+      "mode": "wave_mix",
+      "symbols": 52885
+    },
+    {
+      "image": "gravel.png",
+      "q": 40,
+      "mode": "wave_adapt",
+      "symbols": 53607
+    },
+    {
+      "image": "gravel.png",
+      "q": 40,
+      "mode": "wave_mix_420",
+      "symbols": 52885
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 4,
+      "mode": "wave_mix",
+      "symbols": 179091
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 4,
+      "mode": "wave_adapt",
+      "symbols": 182985
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 4,
+      "mode": "wave_mix_420",
+      "symbols": 124171
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 8,
+      "mode": "wave_mix",
+      "symbols": 105890
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 8,
+      "mode": "wave_adapt",
+      "symbols": 110888
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 8,
+      "mode": "wave_mix_420",
+      "symbols": 84317
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 12,
+      "mode": "wave_mix",
+      "symbols": 73579
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 12,
+      "mode": "wave_adapt",
+      "symbols": 78616
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 12,
+      "mode": "wave_mix_420",
+      "symbols": 60995
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 18,
+      "mode": "wave_mix",
+      "symbols": 49497
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 18,
+      "mode": "wave_adapt",
+      "symbols": 53746
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 18,
+      "mode": "wave_mix_420",
+      "symbols": 43060
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 28,
+      "mode": "wave_mix",
+      "symbols": 31610
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 28,
+      "mode": "wave_adapt",
+      "symbols": 34494
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 28,
+      "mode": "wave_mix_420",
+      "symbols": 29052
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 40,
+      "mode": "wave_mix",
+      "symbols": 21652
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 40,
+      "mode": "wave_adapt",
+      "symbols": 23676
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 40,
+      "mode": "wave_mix_420",
+      "symbols": 20530
+    }
+  ],
+  "train_symbols": 7142259,
+  "counts": [
+    [
+      [
+        [
+          [
+            [
+              90186,
+              162950,
+              638348
+            ],
+            [
+              23958,
+              43892,
+              308204
+            ],
+            [
+              10174,
+              18368,
+              179842
+            ],
+            [
+              14188,
+              27038,
+              469418
+            ]
+          ],
+          [
+            [
+              18006,
+              30024,
+              157200
+            ],
+            [
+              6892,
+              11868,
+              96780
+            ],
+            [
+              3680,
+              6570,
+              69650
+            ],
+            [
+              8870,
+              16046,
+              359764
+            ]
+          ],
+          [
+            [
+              6720,
+              3778,
+              32536
+            ],
+            [
+              5042,
+              1890,
+              22884
+            ],
+            [
+              3924,
+              1118,
+              17124
+            ],
+            [
+              59716,
+              4882,
+              160112
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              35242,
+              64970,
+              269606
+            ],
+            [
+              7544,
+              13724,
+              103350
+            ],
+            [
+              3152,
+              5078,
+              53024
+            ],
+            [
+              3238,
+              5946,
+              92114
+            ]
+          ],
+          [
+            [
+              11080,
+              19034,
+              78342
+            ],
+            [
+              3902,
+              7154,
+              47052
+            ],
+            [
+              1994,
+              3638,
+              31454
+            ],
+            [
+              3544,
+              7584,
+              121976
+            ]
+          ],
+          [
+            [
+              5424,
+              3002,
+              18494
+            ],
+            [
+              3570,
+              1214,
+              11970
+            ],
+            [
+              2726,
+              786,
+              8966
+            ],
+            [
+              25830,
+              2666,
+              60586
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            [
+              22449,
+              29581,
+              43378
+            ],
+            [
+              2824,
+              4149,
+              12538
+            ],
+            [
+              915,
+              1393,
+              5155
+            ],
+            [
+              659,
+              1112,
+              6052
+            ]
+          ],
+          [
+            [
+              14800,
+              20377,
+              33588
+            ],
+            [
+              2326,
+              3695,
+              12156
+            ],
+            [
+              798,
+              1396,
+              6105
+            ],
+            [
+              783,
+              1479,
+              10684
+            ]
+          ],
+          [
+            [
+              13817,
+              7143,
+              17718
+            ],
+            [
+              5101,
+              1731,
+              7551
+            ],
+            [
+              2906,
+              754,
+              4309
+            ],
+            [
+              9509,
+              937,
+              11058
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              5955,
+              8532,
+              13579
+            ],
+            [
+              832,
+              1075,
+              3094
+            ],
+            [
+              225,
+              402,
+              1102
+            ],
+            [
+              115,
+              202,
+              715
+            ]
+          ],
+          [
+            [
+              6599,
+              8493,
+              12845
+            ],
+            [
+              1061,
+              1583,
+              4273
+            ],
+            [
+              356,
+              523,
+              2050
+            ],
+            [
+              299,
+              497,
+              2907
+            ]
+          ],
+          [
+            [
+              6742,
+              3530,
+              7419
+            ],
+            [
+              2308,
+              754,
+              3143
+            ],
+            [
+              1297,
+              312,
+              1654
+            ],
+            [
+              3477,
+              323,
+              3559
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      [
+        [
+          [
+            [
+              53992,
+              87794,
+              315876
+            ],
+            [
+              12862,
+              23701,
+              154651
+            ],
+            [
+              5106,
+              9581,
+              90427
+            ],
+            [
+              7078,
+              13643,
+              235246
+            ]
+          ],
+          [
+            [
+              10421,
+              16736,
+              79848
+            ],
+            [
+              3518,
+              6251,
+              48881
+            ],
+            [
+              1830,
+              3377,
+              34991
+            ],
+            [
+              4369,
+              8090,
+              179989
+            ]
+          ],
+          [
+            [
+              3431,
+              2034,
+              16346
+            ],
+            [
+              2519,
+              962,
+              11461
+            ],
+            [
+              2003,
+              571,
+              8710
+            ],
+            [
+              29832,
+              2452,
+              80076
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              21320,
+              35407,
+              131482
+            ],
+            [
+              4163,
+              7448,
+              52115
+            ],
+            [
+              1560,
+              2721,
+              26773
+            ],
+            [
+              1612,
+              3028,
+              46332
+            ]
+          ],
+          [
+            [
+              6450,
+              10339,
+              39137
+            ],
+            [
+              2010,
+              3728,
+              23468
+            ],
+            [
+              1003,
+              1868,
+              15738
+            ],
+            [
+              1760,
+              3807,
+              61023
+            ]
+          ],
+          [
+            [
+              2823,
+              1628,
+              9349
+            ],
+            [
+              1798,
+              640,
+              6016
+            ],
+            [
+              1361,
+              388,
+              4507
+            ],
+            [
+              12900,
+              1339,
+              30298
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            [
+              23392,
+              24878,
+              29408
+            ],
+            [
+              2208,
+              3270,
+              8421
+            ],
+            [
+              603,
+              945,
+              3371
+            ],
+            [
+              411,
+              678,
+              3608
+            ]
+          ],
+          [
+            [
+              14248,
+              16922,
+              23908
+            ],
+            [
+              1987,
+              3022,
+              8549
+            ],
+            [
+              591,
+              1053,
+              4191
+            ],
+            [
+              524,
+              995,
+              6831
+            ]
+          ],
+          [
+            [
+              11962,
+              6165,
+              13193
+            ],
+            [
+              4152,
+              1489,
+              5572
+            ],
+            [
+              2234,
+              602,
+              3128
+            ],
+            [
+              6664,
+              691,
+              7297
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              6097,
+              7016,
+              9133
+            ],
+            [
+              580,
+              808,
+              2034
+            ],
+            [
+              121,
+              240,
+              657
+            ],
+            [
+              49,
+              125,
+              338
+            ]
+          ],
+          [
+            [
+              6561,
+              6997,
+              8998
+            ],
+            [
+              908,
+              1260,
+              3062
+            ],
+            [
+              267,
+              394,
+              1397
+            ],
+            [
+              222,
+              368,
+              1845
+            ]
+          ],
+          [
+            [
+              5782,
+              2968,
+              5378
+            ],
+            [
+              1869,
+              607,
+              2276
+            ],
+            [
+              994,
+              249,
+              1162
+            ],
+            [
+              2415,
+              246,
+              2303
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+  "validation_scores": [
+    {
+      "prior": 0,
+      "strength": 2,
+      "ratio": 0.9974444220435816
+    },
+    {
+      "prior": 0,
+      "strength": 3,
+      "ratio": 0.9965589313345485
+    },
+    {
+      "prior": 0,
+      "strength": 4,
+      "ratio": 0.9958617836617623
+    },
+    {
+      "prior": 0,
+      "strength": 5,
+      "ratio": 0.995140712414165
+    },
+    {
+      "prior": 0,
+      "strength": 6,
+      "ratio": 0.9946937474183284
+    },
+    {
+      "prior": 32,
+      "strength": 2,
+      "ratio": 0.9974567552777821
+    },
+    {
+      "prior": 32,
+      "strength": 3,
+      "ratio": 0.9965679803591914
+    },
+    {
+      "prior": 32,
+      "strength": 4,
+      "ratio": 0.9958515107835039
+    },
+    {
+      "prior": 32,
+      "strength": 5,
+      "ratio": 0.9951461549832642
+    },
+    {
+      "prior": 32,
+      "strength": 6,
+      "ratio": 0.9946941865870027
+    },
+    {
+      "prior": 256,
+      "strength": 2,
+      "ratio": 0.9975002489429171
+    },
+    {
+      "prior": 256,
+      "strength": 3,
+      "ratio": 0.9965956842102632
+    },
+    {
+      "prior": 256,
+      "strength": 4,
+      "ratio": 0.9959026690177877
+    },
+    {
+      "prior": 256,
+      "strength": 5,
+      "ratio": 0.99515577285601
+    },
+    {
+      "prior": 256,
+      "strength": 6,
+      "ratio": 0.9946870444442484
+    },
+    {
+      "prior": 2048,
+      "strength": 2,
+      "ratio": 0.9977502296940085
+    },
+    {
+      "prior": 2048,
+      "strength": 3,
+      "ratio": 0.9968272862312746
+    },
+    {
+      "prior": 2048,
+      "strength": 4,
+      "ratio": 0.9961370639404845
+    },
+    {
+      "prior": 2048,
+      "strength": 5,
+      "ratio": 0.9954494166014304
+    },
+    {
+      "prior": 2048,
+      "strength": 6,
+      "ratio": 0.9949124235601098
+    }
+  ],
+  "chosen_prior": 256,
+  "chosen_strength": 6,
+  "training_nonzero_sse_before": 587726.2193534841,
+  "training_nonzero_sse_after": 584287.5267015075,
+  "sha256": "90afb74ad3e0a7b37368fd692ce47a8e69595f8e678e8bc18152e804eae7f7f9"
+}

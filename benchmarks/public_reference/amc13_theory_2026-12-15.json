@@ -1,0 +1,59 @@
+{
+  "sample_n": 500000,
+  "gaussian": [
+    {
+      "variance": 16.0,
+      "distortion": 1.0,
+      "eta": 0.9682458365518543,
+      "analytic_mi_bits": 2.0,
+      "estimated_gaussian_mi_bits": 1.9988881117395698,
+      "linear_mmse": 0.998776765786906
+    },
+    {
+      "variance": 9.0,
+      "distortion": 3.0,
+      "eta": 0.816496580927726,
+      "analytic_mi_bits": 0.792481250360578,
+      "estimated_gaussian_mi_bits": 0.7924448656404687,
+      "linear_mmse": 2.989112689912906
+    },
+    {
+      "variance": 4.0,
+      "distortion": 3.5,
+      "eta": 0.3535533905932738,
+      "analytic_mi_bits": 0.09632253897119791,
+      "estimated_gaussian_mi_bits": 0.09580769085814138,
+      "linear_mmse": 3.503374474448832
+    }
+  ],
+  "waterfill": {
+    "variances": [
+      0.1,
+      0.5,
+      1.0,
+      3.0,
+      8.0,
+      16.0
+    ],
+    "distortion_budget": 5.0,
+    "theta": 1.1333333333333333,
+    "allocations": [
+      0.1,
+      0.5,
+      1.0,
+      1.1333333333333333,
+      1.1333333333333333,
+      1.1333333333333333
+    ],
+    "rate_bits": 4.021622881897847,
+    "feasible_perturbations": 3766,
+    "min_rate_increase_bits": 0.013504764110603418
+  },
+  "uniform_scalar_high_rate_gap_bits": 0.25461433482006296,
+  "conditional_centroid": {
+    "conditional_mean": 0.9186306495916445,
+    "center_mse": 0.08587553916054678,
+    "centroid_mse": 0.07925456797466902,
+    "risk_identity_error": 2.2551405187698492e-17
+  }
+}

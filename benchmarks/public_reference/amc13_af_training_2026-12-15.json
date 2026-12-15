@@ -1,0 +1,1906 @@
+{
+  "manifest": {
+    "train": [
+      {
+        "name": "coffee.png",
+        "git_blob_sha": "f8350bf7e6e22734667f8c86fd230a741370fbcb",
+        "file_sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+        "rgb_sha256": "a6de34c54d4d61de4ee0a93a3801504eb4ca088030cce9d081b860c38a67f813",
+        "shape": [
+          256,
+          384,
+          3
+        ]
+      },
+      {
+        "name": "chelsea.png",
+        "git_blob_sha": "fae212d2befa8926f05d7cf06c799f06b81545ab",
+        "file_sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+        "rgb_sha256": "cb789e8a65efdc507924c802140f36ac5a193f2927fac353b24a2a250ba0e691",
+        "shape": [
+          255,
+          384,
+          3
+        ]
+      },
+      {
+        "name": "brick.png",
+        "git_blob_sha": "79941ecd6605663c653e03c85b4ca7e59b3c4412",
+        "file_sha256": "7966caf324f6ba843118d98f7a07746d22f6a343430add0233eca5f6eaaa8fcf",
+        "rgb_sha256": "3d4786ea435aa4c52dbe79b9abfcb60fd56074fcc8c7ae45757e6303886fb93c",
+        "shape": [
+          384,
+          384,
+          3
+        ]
+      },
+      {
+        "name": "grass.png",
+        "git_blob_sha": "ad94f989fb34add3e83a98f2232971106a69afda",
+        "file_sha256": "b6b6022426b38936c43a4ac09635cd78af074e90f42ffa8227ac8b7452d39f89",
+        "rgb_sha256": "9aa69859734b4fe9c1f75b612d41b0798b9e852115f84bdb502ea95ea4de92c5",
+        "shape": [
+          384,
+          384,
+          3
+        ]
+      },
+      {
+        "name": "gravel.png",
+        "git_blob_sha": "bfc8579aea31cb7728fcd3fcfdfb6a9da9759bec",
+        "file_sha256": "c48615b451bf1e606fbd72c0aa9f8cc0f068ab7111ef7d93bb9b0f2586440c12",
+        "rgb_sha256": "82c13184758bfc84ca2c0ee81642f748da2c72782638312e148357b985847512",
+        "shape": [
+          384,
+          384,
+          3
+        ]
+      },
+      {
+        "name": "hubble_deep_field.jpg",
+        "git_blob_sha": "50c1b81aea1d565d78741387b5279bbed0ba4ce8",
+        "file_sha256": "3a19c5dd8a927a9334bb1229a6d63711b1c0c767fb27e2286e7c84a3e2c2f5f4",
+        "rgb_sha256": "11c9679333851cd6a833eeed23fe9a4573e1b97d7edcc689ae9ff3f30406c0ae",
+        "shape": [
+          335,
+          384,
+          3
+        ]
+      }
+    ],
+    "validation": [
+      {
+        "name": "rocket.jpg",
+        "git_blob_sha": "32bdd33960c60d012fc71b5fd80a7ccc24d3b906",
+        "file_sha256": "c2dd0de7c538df8d111e479619b129464d0269d0ae5fd18ca91d33a7fdfea95c",
+        "rgb_sha256": "892a34a7e7b0cad00896c25fc2e519e3758c9e630cdccc3f0e13f4042e741569",
+        "shape": [
+          256,
+          384,
+          3
+        ]
+      },
+      {
+        "name": "moon.png",
+        "git_blob_sha": "6a6f077e78df2b0e759f14e68bae31c8ad62f06f",
+        "file_sha256": "78739619d11f7eb9c165bb5d2efd4772cee557812ec847532dbb1d92ef71f577",
+        "rgb_sha256": "975846c0e42c33905c6211f497ecc6f1e15cb0172fb595663da2ed8e91cfda71",
+        "shape": [
+          384,
+          384,
+          3
+        ]
+      }
+    ],
+    "test_source_git_blobs": {
+      "astronaut.png": "834cda0012478c5edc8d43bade96d315dedeaab4",
+      "camera.png": "cdb3405d0086639638a13a2c72bfb646060180e2",
+      "coins.png": "f0bebd64c6d8695b90b7a89b236f97947a009f29"
+    }
+  },
+  "q": [
+    4,
+    8,
+    12,
+    18,
+    28,
+    40
+  ],
+  "modes": [
+    "wave_mix",
+    "wave_adapt",
+    "wave_mix_420"
+  ],
+  "train_trace": [
+    {
+      "image": "coffee.png",
+      "q": 4,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 77106
+    },
+    {
+      "image": "coffee.png",
+      "q": 4,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 78337
+    },
+    {
+      "image": "coffee.png",
+      "q": 4,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 57363
+    },
+    {
+      "image": "coffee.png",
+      "q": 8,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 48799
+    },
+    {
+      "image": "coffee.png",
+      "q": 8,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 50299
+    },
+    {
+      "image": "coffee.png",
+      "q": 8,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 39428
+    },
+    {
+      "image": "coffee.png",
+      "q": 12,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 36280
+    },
+    {
+      "image": "coffee.png",
+      "q": 12,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 37758
+    },
+    {
+      "image": "coffee.png",
+      "q": 12,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 30567
+    },
+    {
+      "image": "coffee.png",
+      "q": 18,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 26310
+    },
+    {
+      "image": "coffee.png",
+      "q": 18,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 27586
+    },
+    {
+      "image": "coffee.png",
+      "q": 18,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 23010
+    },
+    {
+      "image": "coffee.png",
+      "q": 28,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 17970
+    },
+    {
+      "image": "coffee.png",
+      "q": 28,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 19080
+    },
+    {
+      "image": "coffee.png",
+      "q": 28,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 16092
+    },
+    {
+      "image": "coffee.png",
+      "q": 40,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 12647
+    },
+    {
+      "image": "coffee.png",
+      "q": 40,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 13707
+    },
+    {
+      "image": "coffee.png",
+      "q": 40,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 11503
+    },
+    {
+      "image": "chelsea.png",
+      "q": 4,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 50505
+    },
+    {
+      "image": "chelsea.png",
+      "q": 4,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 51494
+    },
+    {
+      "image": "chelsea.png",
+      "q": 4,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 42780
+    },
+    {
+      "image": "chelsea.png",
+      "q": 8,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 30529
+    },
+    {
+      "image": "chelsea.png",
+      "q": 8,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 31395
+    },
+    {
+      "image": "chelsea.png",
+      "q": 8,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 27802
+    },
+    {
+      "image": "chelsea.png",
+      "q": 12,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 22467
+    },
+    {
+      "image": "chelsea.png",
+      "q": 12,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 23302
+    },
+    {
+      "image": "chelsea.png",
+      "q": 12,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 20972
+    },
+    {
+      "image": "chelsea.png",
+      "q": 18,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 16128
+    },
+    {
+      "image": "chelsea.png",
+      "q": 18,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 16925
+    },
+    {
+      "image": "chelsea.png",
+      "q": 18,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 15230
+    },
+    {
+      "image": "chelsea.png",
+      "q": 28,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 10737
+    },
+    {
+      "image": "chelsea.png",
+      "q": 28,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 11484
+    },
+    {
+      "image": "chelsea.png",
+      "q": 28,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 10225
+    },
+    {
+      "image": "chelsea.png",
+      "q": 40,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 7458
+    },
+    {
+      "image": "chelsea.png",
+      "q": 40,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 8125
+    },
+    {
+      "image": "chelsea.png",
+      "q": 40,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 7123
+    },
+    {
+      "image": "brick.png",
+      "q": 4,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 41605
+    },
+    {
+      "image": "brick.png",
+      "q": 4,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 41995
+    },
+    {
+      "image": "brick.png",
+      "q": 4,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 41605
+    },
+    {
+      "image": "brick.png",
+      "q": 8,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 26198
+    },
+    {
+      "image": "brick.png",
+      "q": 8,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 26592
+    },
+    {
+      "image": "brick.png",
+      "q": 8,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 26198
+    },
+    {
+      "image": "brick.png",
+      "q": 12,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 20317
+    },
+    {
+      "image": "brick.png",
+      "q": 12,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 20421
+    },
+    {
+      "image": "brick.png",
+      "q": 12,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 20317
+    },
+    {
+      "image": "brick.png",
+      "q": 18,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 15711
+    },
+    {
+      "image": "brick.png",
+      "q": 18,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 15730
+    },
+    {
+      "image": "brick.png",
+      "q": 18,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 15711
+    },
+    {
+      "image": "brick.png",
+      "q": 28,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 11714
+    },
+    {
+      "image": "brick.png",
+      "q": 28,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 11655
+    },
+    {
+      "image": "brick.png",
+      "q": 28,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 11714
+    },
+    {
+      "image": "brick.png",
+      "q": 40,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 9032
+    },
+    {
+      "image": "brick.png",
+      "q": 40,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 9101
+    },
+    {
+      "image": "brick.png",
+      "q": 40,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 9032
+    },
+    {
+      "image": "grass.png",
+      "q": 4,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 105709
+    },
+    {
+      "image": "grass.png",
+      "q": 4,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 105711
+    },
+    {
+      "image": "grass.png",
+      "q": 4,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 105709
+    },
+    {
+      "image": "grass.png",
+      "q": 8,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 85544
+    },
+    {
+      "image": "grass.png",
+      "q": 8,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 85520
+    },
+    {
+      "image": "grass.png",
+      "q": 8,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 85544
+    },
+    {
+      "image": "grass.png",
+      "q": 12,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 73892
+    },
+    {
+      "image": "grass.png",
+      "q": 12,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 73842
+    },
+    {
+      "image": "grass.png",
+      "q": 12,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 73892
+    },
+    {
+      "image": "grass.png",
+      "q": 18,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 62321
+    },
+    {
+      "image": "grass.png",
+      "q": 18,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 62253
+    },
+    {
+      "image": "grass.png",
+      "q": 18,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 62321
+    },
+    {
+      "image": "grass.png",
+      "q": 28,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 49459
+    },
+    {
+      "image": "grass.png",
+      "q": 28,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 49495
+    },
+    {
+      "image": "grass.png",
+      "q": 28,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 49459
+    },
+    {
+      "image": "grass.png",
+      "q": 40,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 39122
+    },
+    {
+      "image": "grass.png",
+      "q": 40,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 39387
+    },
+    {
+      "image": "grass.png",
+      "q": 40,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 39122
+    },
+    {
+      "image": "gravel.png",
+      "q": 4,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 96266
+    },
+    {
+      "image": "gravel.png",
+      "q": 4,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 96266
+    },
+    {
+      "image": "gravel.png",
+      "q": 4,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 96266
+    },
+    {
+      "image": "gravel.png",
+      "q": 8,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 75966
+    },
+    {
+      "image": "gravel.png",
+      "q": 8,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 75938
+    },
+    {
+      "image": "gravel.png",
+      "q": 8,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 75966
+    },
+    {
+      "image": "gravel.png",
+      "q": 12,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 64316
+    },
+    {
+      "image": "gravel.png",
+      "q": 12,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 64282
+    },
+    {
+      "image": "gravel.png",
+      "q": 12,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 64316
+    },
+    {
+      "image": "gravel.png",
+      "q": 18,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 52909
+    },
+    {
+      "image": "gravel.png",
+      "q": 18,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 53015
+    },
+    {
+      "image": "gravel.png",
+      "q": 18,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 52909
+    },
+    {
+      "image": "gravel.png",
+      "q": 28,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 40152
+    },
+    {
+      "image": "gravel.png",
+      "q": 28,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 40482
+    },
+    {
+      "image": "gravel.png",
+      "q": 28,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 40152
+    },
+    {
+      "image": "gravel.png",
+      "q": 40,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 30623
+    },
+    {
+      "image": "gravel.png",
+      "q": 40,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 31182
+    },
+    {
+      "image": "gravel.png",
+      "q": 40,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 30623
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 4,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 117858
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 4,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 119887
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 4,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 82966
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 8,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 72326
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 8,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 74640
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 8,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 57022
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 12,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 52345
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 12,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 54658
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 12,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 42956
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 18,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 36473
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 18,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 38538
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 18,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 31301
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 28,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 23991
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 28,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 25482
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 28,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 21615
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 40,
+      "mode": "wave_mix",
+      "pixels": 25000,
+      "base_bytes": 16812
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 40,
+      "mode": "wave_adapt",
+      "pixels": 25000,
+      "base_bytes": 17875
+    },
+    {
+      "image": "hubble_deep_field.jpg",
+      "q": 40,
+      "mode": "wave_mix_420",
+      "pixels": 25000,
+      "base_bytes": 15646
+    }
+  ],
+  "train_pixels": 2700000,
+  "group_counts": [
+    489884,
+    130773,
+    55363,
+    490485,
+    129768,
+    55699,
+    487765,
+    130370,
+    56507,
+    488454,
+    129385,
+    55547
+  ],
+  "validation": [
+    {
+      "image": "rocket.jpg",
+      "q": 4,
+      "mode": "wave_mix",
+      "base_mse": 0.8339402940538194,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 1.1688164605034723
+        },
+        {
+          "ridge": 0.01,
+          "mse": 1.115447998046875
+        },
+        {
+          "ridge": 0.05,
+          "mse": 1.0438266330295138
+        },
+        {
+          "ridge": 0.2,
+          "mse": 0.9801093207465278
+        },
+        {
+          "ridge": 1.0,
+          "mse": 0.9287550184461806
+        }
+      ]
+    },
+    {
+      "image": "rocket.jpg",
+      "q": 4,
+      "mode": "wave_adapt",
+      "base_mse": 0.7436286078559028,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 1.0720147026909723
+        },
+        {
+          "ridge": 0.01,
+          "mse": 1.018463134765625
+        },
+        {
+          "ridge": 0.05,
+          "mse": 0.9478624131944444
+        },
+        {
+          "ridge": 0.2,
+          "mse": 0.8873053656684028
+        },
+        {
+          "ridge": 1.0,
+          "mse": 0.8393283420138888
+        }
+      ]
+    },
+    {
+      "image": "rocket.jpg",
+      "q": 4,
+      "mode": "wave_mix_420",
+      "base_mse": 15.067179361979166,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 14.490478515625
+        },
+        {
+          "ridge": 0.01,
+          "mse": 14.508775499131945
+        },
+        {
+          "ridge": 0.05,
+          "mse": 14.54239230685764
+        },
+        {
+          "ridge": 0.2,
+          "mse": 14.611124674479166
+        },
+        {
+          "ridge": 1.0,
+          "mse": 14.736083984375
+        }
+      ]
+    },
+    {
+      "image": "rocket.jpg",
+      "q": 8,
+      "mode": "wave_mix",
+      "base_mse": 2.1721259223090277,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 2.6440904405381946
+        },
+        {
+          "ridge": 0.01,
+          "mse": 2.5518324110243054
+        },
+        {
+          "ridge": 0.05,
+          "mse": 2.441348605685764
+        },
+        {
+          "ridge": 0.2,
+          "mse": 2.3422037760416665
+        },
+        {
+          "ridge": 1.0,
+          "mse": 2.2597757975260415
+        }
+      ]
+    },
+    {
+      "image": "rocket.jpg",
+      "q": 8,
+      "mode": "wave_adapt",
+      "base_mse": 1.8867119683159723,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 2.3479682074652777
+        },
+        {
+          "ridge": 0.01,
+          "mse": 2.2560323079427085
+        },
+        {
+          "ridge": 0.05,
+          "mse": 2.1436903211805554
+        },
+        {
+          "ridge": 0.2,
+          "mse": 2.0519917805989585
+        },
+        {
+          "ridge": 1.0,
+          "mse": 1.9775627983940973
+        }
+      ]
+    },
+    {
+      "image": "rocket.jpg",
+      "q": 8,
+      "mode": "wave_mix_420",
+      "base_mse": 15.96486070421007,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 15.48858642578125
+        },
+        {
+          "ridge": 0.01,
+          "mse": 15.514139811197916
+        },
+        {
+          "ridge": 0.05,
+          "mse": 15.553785536024305
+        },
+        {
+          "ridge": 0.2,
+          "mse": 15.611690945095486
+        },
+        {
+          "ridge": 1.0,
+          "mse": 15.727264404296875
+        }
+      ]
+    },
+    {
+      "image": "rocket.jpg",
+      "q": 12,
+      "mode": "wave_mix",
+      "base_mse": 3.867312961154514,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 4.373179117838542
+        },
+        {
+          "ridge": 0.01,
+          "mse": 4.260006374782986
+        },
+        {
+          "ridge": 0.05,
+          "mse": 4.127905951605903
+        },
+        {
+          "ridge": 0.2,
+          "mse": 4.013014051649305
+        },
+        {
+          "ridge": 1.0,
+          "mse": 3.9127909342447915
+        }
+      ]
+    },
+    {
+      "image": "rocket.jpg",
+      "q": 12,
+      "mode": "wave_adapt",
+      "base_mse": 3.3018968370225696,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 3.813473171657986
+        },
+        {
+          "ridge": 0.01,
+          "mse": 3.6967400444878473
+        },
+        {
+          "ridge": 0.05,
+          "mse": 3.5614217122395835
+        },
+        {
+          "ridge": 0.2,
+          "mse": 3.45501708984375
+        },
+        {
+          "ridge": 1.0,
+          "mse": 3.3618401421440973
+        }
+      ]
+    },
+    {
+      "image": "rocket.jpg",
+      "q": 12,
+      "mode": "wave_mix_420",
+      "base_mse": 17.244476318359375,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 16.93236626519097
+        },
+        {
+          "ridge": 0.01,
+          "mse": 16.963623046875
+        },
+        {
+          "ridge": 0.05,
+          "mse": 16.986114501953125
+        },
+        {
+          "ridge": 0.2,
+          "mse": 17.015869140625
+        },
+        {
+          "ridge": 1.0,
+          "mse": 17.09640842013889
+        }
+      ]
+    },
+    {
+      "image": "rocket.jpg",
+      "q": 18,
+      "mode": "wave_mix",
+      "base_mse": 7.141309950086805,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 7.678175184461805
+        },
+        {
+          "ridge": 0.01,
+          "mse": 7.556471082899305
+        },
+        {
+          "ridge": 0.05,
+          "mse": 7.400136311848958
+        },
+        {
+          "ridge": 0.2,
+          "mse": 7.263512505425347
+        },
+        {
+          "ridge": 1.0,
+          "mse": 7.153422037760417
+        }
+      ]
+    },
+    {
+      "image": "rocket.jpg",
+      "q": 18,
+      "mode": "wave_adapt",
+      "base_mse": 6.002638075086805,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 6.536451551649305
+        },
+        {
+          "ridge": 0.01,
+          "mse": 6.404513888888889
+        },
+        {
+          "ridge": 0.05,
+          "mse": 6.260901557074653
+        },
+        {
+          "ridge": 0.2,
+          "mse": 6.135196261935764
+        },
+        {
+          "ridge": 1.0,
+          "mse": 6.029876708984375
+        }
+      ]
+    },
+    {
+      "image": "rocket.jpg",
+      "q": 18,
+      "mode": "wave_mix_420",
+      "base_mse": 19.643619113498264,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 19.484731038411457
+        },
+        {
+          "ridge": 0.01,
+          "mse": 19.516415066189236
+        },
+        {
+          "ridge": 0.05,
+          "mse": 19.519175211588543
+        },
+        {
+          "ridge": 0.2,
+          "mse": 19.511579725477432
+        },
+        {
+          "ridge": 1.0,
+          "mse": 19.551089816623264
+        }
+      ]
+    },
+    {
+      "image": "rocket.jpg",
+      "q": 28,
+      "mode": "wave_mix",
+      "base_mse": 14.06089613172743,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 14.581976996527779
+        },
+        {
+          "ridge": 0.01,
+          "mse": 14.48049587673611
+        },
+        {
+          "ridge": 0.05,
+          "mse": 14.328806559244791
+        },
+        {
+          "ridge": 0.2,
+          "mse": 14.191270616319445
+        },
+        {
+          "ridge": 1.0,
+          "mse": 14.070919460720486
+        }
+      ]
+    },
+    {
+      "image": "rocket.jpg",
+      "q": 28,
+      "mode": "wave_adapt",
+      "base_mse": 11.757927788628471,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 12.252034505208334
+        },
+        {
+          "ridge": 0.01,
+          "mse": 12.13542005750868
+        },
+        {
+          "ridge": 0.05,
+          "mse": 11.999691433376736
+        },
+        {
+          "ridge": 0.2,
+          "mse": 11.880706787109375
+        },
+        {
+          "ridge": 1.0,
+          "mse": 11.769710964626736
+        }
+      ]
+    },
+    {
+      "image": "rocket.jpg",
+      "q": 28,
+      "mode": "wave_mix_420",
+      "base_mse": 25.078657362196182,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 25.069078233506943
+        },
+        {
+          "ridge": 0.01,
+          "mse": 25.106102837456596
+        },
+        {
+          "ridge": 0.05,
+          "mse": 25.09305148654514
+        },
+        {
+          "ridge": 0.2,
+          "mse": 25.048597547743057
+        },
+        {
+          "ridge": 1.0,
+          "mse": 25.04745822482639
+        }
+      ]
+    },
+    {
+      "image": "rocket.jpg",
+      "q": 40,
+      "mode": "wave_mix",
+      "base_mse": 23.424940321180557,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 23.868696424696182
+        },
+        {
+          "ridge": 0.01,
+          "mse": 23.800211588541668
+        },
+        {
+          "ridge": 0.05,
+          "mse": 23.675367567274307
+        },
+        {
+          "ridge": 0.2,
+          "mse": 23.552242702907986
+        },
+        {
+          "ridge": 1.0,
+          "mse": 23.449018690321182
+        }
+      ]
+    },
+    {
+      "image": "rocket.jpg",
+      "q": 40,
+      "mode": "wave_adapt",
+      "base_mse": 19.765238444010418,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 20.145673963758682
+        },
+        {
+          "ridge": 0.01,
+          "mse": 20.078047010633682
+        },
+        {
+          "ridge": 0.05,
+          "mse": 19.959459092881943
+        },
+        {
+          "ridge": 0.2,
+          "mse": 19.873809814453125
+        },
+        {
+          "ridge": 1.0,
+          "mse": 19.787356906467014
+        }
+      ]
+    },
+    {
+      "image": "rocket.jpg",
+      "q": 40,
+      "mode": "wave_mix_420",
+      "base_mse": 32.50789048936632,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 32.63408067491319
+        },
+        {
+          "ridge": 0.01,
+          "mse": 32.656639946831596
+        },
+        {
+          "ridge": 0.05,
+          "mse": 32.63585747612847
+        },
+        {
+          "ridge": 0.2,
+          "mse": 32.57232666015625
+        },
+        {
+          "ridge": 1.0,
+          "mse": 32.52161661783854
+        }
+      ]
+    },
+    {
+      "image": "moon.png",
+      "q": 4,
+      "mode": "wave_mix",
+      "base_mse": 0.36785888671875,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 0.36788149233217593
+        },
+        {
+          "ridge": 0.01,
+          "mse": 0.36787697120949076
+        },
+        {
+          "ridge": 0.05,
+          "mse": 0.36785888671875
+        },
+        {
+          "ridge": 0.2,
+          "mse": 0.36785888671875
+        },
+        {
+          "ridge": 1.0,
+          "mse": 0.36785888671875
+        }
+      ]
+    },
+    {
+      "image": "moon.png",
+      "q": 4,
+      "mode": "wave_adapt",
+      "base_mse": 0.3539021809895833,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 0.3539225260416667
+        },
+        {
+          "ridge": 0.01,
+          "mse": 0.3539157443576389
+        },
+        {
+          "ridge": 0.05,
+          "mse": 0.3539021809895833
+        },
+        {
+          "ridge": 0.2,
+          "mse": 0.3539021809895833
+        },
+        {
+          "ridge": 1.0,
+          "mse": 0.3539021809895833
+        }
+      ]
+    },
+    {
+      "image": "moon.png",
+      "q": 4,
+      "mode": "wave_mix_420",
+      "base_mse": 0.36785888671875,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 0.36788149233217593
+        },
+        {
+          "ridge": 0.01,
+          "mse": 0.36787697120949076
+        },
+        {
+          "ridge": 0.05,
+          "mse": 0.36785888671875
+        },
+        {
+          "ridge": 0.2,
+          "mse": 0.36785888671875
+        },
+        {
+          "ridge": 1.0,
+          "mse": 0.36785888671875
+        }
+      ]
+    },
+    {
+      "image": "moon.png",
+      "q": 8,
+      "mode": "wave_mix",
+      "base_mse": 1.0162014431423612,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 1.0162760416666667
+        },
+        {
+          "ridge": 0.01,
+          "mse": 1.0162579571759258
+        },
+        {
+          "ridge": 0.05,
+          "mse": 1.0161810980902777
+        },
+        {
+          "ridge": 0.2,
+          "mse": 1.016185619212963
+        },
+        {
+          "ridge": 1.0,
+          "mse": 1.0161901403356481
+        }
+      ]
+    },
+    {
+      "image": "moon.png",
+      "q": 8,
+      "mode": "wave_adapt",
+      "base_mse": 0.9594862196180556,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 0.9598298249421297
+        },
+        {
+          "ridge": 0.01,
+          "mse": 0.9597529658564815
+        },
+        {
+          "ridge": 0.05,
+          "mse": 0.9596037688078703
+        },
+        {
+          "ridge": 0.2,
+          "mse": 0.9595088252314815
+        },
+        {
+          "ridge": 1.0,
+          "mse": 0.9594884801793981
+        }
+      ]
+    },
+    {
+      "image": "moon.png",
+      "q": 8,
+      "mode": "wave_mix_420",
+      "base_mse": 1.0162014431423612,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 1.0162760416666667
+        },
+        {
+          "ridge": 0.01,
+          "mse": 1.0162579571759258
+        },
+        {
+          "ridge": 0.05,
+          "mse": 1.0161810980902777
+        },
+        {
+          "ridge": 0.2,
+          "mse": 1.016185619212963
+        },
+        {
+          "ridge": 1.0,
+          "mse": 1.0161901403356481
+        }
+      ]
+    },
+    {
+      "image": "moon.png",
+      "q": 12,
+      "mode": "wave_mix",
+      "base_mse": 1.7361518012152777,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 1.7373295536747686
+        },
+        {
+          "ridge": 0.01,
+          "mse": 1.7371916594328705
+        },
+        {
+          "ridge": 0.05,
+          "mse": 1.7365700050636574
+        },
+        {
+          "ridge": 0.2,
+          "mse": 1.7361789279513888
+        },
+        {
+          "ridge": 1.0,
+          "mse": 1.7360817238136574
+        }
+      ]
+    },
+    {
+      "image": "moon.png",
+      "q": 12,
+      "mode": "wave_adapt",
+      "base_mse": 1.6202935112847223,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 1.6214825665509258
+        },
+        {
+          "ridge": 0.01,
+          "mse": 1.6210666232638888
+        },
+        {
+          "ridge": 0.05,
+          "mse": 1.6205625180844907
+        },
+        {
+          "ridge": 0.2,
+          "mse": 1.6202935112847223
+        },
+        {
+          "ridge": 1.0,
+          "mse": 1.6202008282696758
+        }
+      ]
+    },
+    {
+      "image": "moon.png",
+      "q": 12,
+      "mode": "wave_mix_420",
+      "base_mse": 1.7361518012152777,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 1.7373295536747686
+        },
+        {
+          "ridge": 0.01,
+          "mse": 1.7371916594328705
+        },
+        {
+          "ridge": 0.05,
+          "mse": 1.7365700050636574
+        },
+        {
+          "ridge": 0.2,
+          "mse": 1.7361789279513888
+        },
+        {
+          "ridge": 1.0,
+          "mse": 1.7360817238136574
+        }
+      ]
+    },
+    {
+      "image": "moon.png",
+      "q": 18,
+      "mode": "wave_mix",
+      "base_mse": 2.80377197265625,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 2.8065095124421298
+        },
+        {
+          "ridge": 0.01,
+          "mse": 2.8061975549768516
+        },
+        {
+          "ridge": 0.05,
+          "mse": 2.8051825629340277
+        },
+        {
+          "ridge": 0.2,
+          "mse": 2.8044456199363426
+        },
+        {
+          "ridge": 1.0,
+          "mse": 2.8036295572916665
+        }
+      ]
+    },
+    {
+      "image": "moon.png",
+      "q": 18,
+      "mode": "wave_adapt",
+      "base_mse": 2.5897759331597223,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 2.591946072048611
+        },
+        {
+          "ridge": 0.01,
+          "mse": 2.5918737340856484
+        },
+        {
+          "ridge": 0.05,
+          "mse": 2.591229474103009
+        },
+        {
+          "ridge": 0.2,
+          "mse": 2.590388545283565
+        },
+        {
+          "ridge": 1.0,
+          "mse": 2.5896629050925926
+        }
+      ]
+    },
+    {
+      "image": "moon.png",
+      "q": 18,
+      "mode": "wave_mix_420",
+      "base_mse": 2.80377197265625,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 2.8065095124421298
+        },
+        {
+          "ridge": 0.01,
+          "mse": 2.8061975549768516
+        },
+        {
+          "ridge": 0.05,
+          "mse": 2.8051825629340277
+        },
+        {
+          "ridge": 0.2,
+          "mse": 2.8044456199363426
+        },
+        {
+          "ridge": 1.0,
+          "mse": 2.8036295572916665
+        }
+      ]
+    },
+    {
+      "image": "moon.png",
+      "q": 28,
+      "mode": "wave_mix",
+      "base_mse": 4.397501627604167,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 4.401728877314815
+        },
+        {
+          "ridge": 0.01,
+          "mse": 4.401331018518518
+        },
+        {
+          "ridge": 0.05,
+          "mse": 4.400894730179398
+        },
+        {
+          "ridge": 0.2,
+          "mse": 4.399757667824074
+        },
+        {
+          "ridge": 1.0,
+          "mse": 4.3976869936342595
+        }
+      ]
+    },
+    {
+      "image": "moon.png",
+      "q": 28,
+      "mode": "wave_adapt",
+      "base_mse": 4.080783420138889,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 4.085424352575232
+        },
+        {
+          "ridge": 0.01,
+          "mse": 4.085033275462963
+        },
+        {
+          "ridge": 0.05,
+          "mse": 4.084938331886574
+        },
+        {
+          "ridge": 0.2,
+          "mse": 4.083281340422453
+        },
+        {
+          "ridge": 1.0,
+          "mse": 4.081079553674768
+        }
+      ]
+    },
+    {
+      "image": "moon.png",
+      "q": 28,
+      "mode": "wave_mix_420",
+      "base_mse": 4.397501627604167,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 4.401728877314815
+        },
+        {
+          "ridge": 0.01,
+          "mse": 4.401331018518518
+        },
+        {
+          "ridge": 0.05,
+          "mse": 4.400894730179398
+        },
+        {
+          "ridge": 0.2,
+          "mse": 4.399757667824074
+        },
+        {
+          "ridge": 1.0,
+          "mse": 4.3976869936342595
+        }
+      ]
+    },
+    {
+      "image": "moon.png",
+      "q": 40,
+      "mode": "wave_mix",
+      "base_mse": 6.063713921440972,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 6.06695556640625
+        },
+        {
+          "ridge": 0.01,
+          "mse": 6.067140932436343
+        },
+        {
+          "ridge": 0.05,
+          "mse": 6.067511664496528
+        },
+        {
+          "ridge": 0.2,
+          "mse": 6.06623218677662
+        },
+        {
+          "ridge": 1.0,
+          "mse": 6.064050745081018
+        }
+      ]
+    },
+    {
+      "image": "moon.png",
+      "q": 40,
+      "mode": "wave_adapt",
+      "base_mse": 5.621378580729167,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 5.625149197048611
+        },
+        {
+          "ridge": 0.01,
+          "mse": 5.625382034866898
+        },
+        {
+          "ridge": 0.05,
+          "mse": 5.625684950086805
+        },
+        {
+          "ridge": 0.2,
+          "mse": 5.623754430700232
+        },
+        {
+          "ridge": 1.0,
+          "mse": 5.621724446614583
+        }
+      ]
+    },
+    {
+      "image": "moon.png",
+      "q": 40,
+      "mode": "wave_mix_420",
+      "base_mse": 6.063713921440972,
+      "candidates": [
+        {
+          "ridge": 0.001,
+          "mse": 6.06695556640625
+        },
+        {
+          "ridge": 0.01,
+          "mse": 6.067140932436343
+        },
+        {
+          "ridge": 0.05,
+          "mse": 6.067511664496528
+        },
+        {
+          "ridge": 0.2,
+          "mse": 6.06623218677662
+        },
+        {
+          "ridge": 1.0,
+          "mse": 6.064050745081018
+        }
+      ]
+    }
+  ],
+  "validation_scores": {
+    "0.001": 1.049766894985944,
+    "0.01": 1.0401302335781188,
+    "0.05": 1.027815255958785,
+    "0.2": 1.017231134140661,
+    "1.0": 1.0088875897312515
+  },
+  "chosen_ridge": 1.0,
+  "model_sha256": "1b4f28cc5de66e7ea72d77ab65824650d4c4473724a66875224ed301fb27f07a"
+}
