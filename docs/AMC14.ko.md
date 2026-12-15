@@ -49,7 +49,7 @@ python codec/amc14_auto.py encode input.png result.amc --target 40
 python codec/amc14_auto.py decode result.amc reconstructed.png
 ```
 
-Linux 테스트 43개 중 42개 통과, MLX 전용 1개 생략. 홀수 해상도, 실제 벡터/혼합 패킷 역변환, alpha 보존, CRC/모델 digest, 정수 부모 스케일 및 복원 품질 확인. GPU 학습·이번 버전 Apple Silicon 교차 플랫폼 성능 자체는 아직 미검증. 실서비스 디코더 보안 검증 및 브라우저 지원 미완료.
+벤치마크 실행 환경: Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0, Pillow 13.0.0, zstandard 0.25.0. 선택적 기존 대조군은 matplotlib 3.10.8, scikit-learn 1.8.0 및 rd12.py 사용. Linux 테스트 43개 중 42개 통과, MLX 전용 1개 생략. 홀수 해상도, 실제 벡터/혼합 패킷 역변환, alpha 보존, CRC/모델 digest, 정수 부모 스케일 및 복원 품질 확인. GPU 학습·이번 버전 Apple Silicon 교차 플랫폼 성능 자체는 아직 미검증. 실서비스 디코더 보안 검증 및 브라우저 지원 미완료.
 
 ## 다음 연구
 

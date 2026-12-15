@@ -53,9 +53,10 @@ python benchmarks/train14.py --data "$D" --out "$E/train"
 python benchmarks/train14_fixed.py --data "$D" --out "$E/fixed"
 python benchmarks/baseline14.py --data "$D" --out "$E/baseline" --kind avif
 python benchmarks/baseline14.py --data "$D" --out "$E/baseline" --kind amc
-# Optional v0.12 controls: produce independent AR12 files with experiment12.py,
-# or omit --external-base when running only the fresh Kodak tests.
+# Optional v0.12 controls (omit --external-base for fresh Kodak only):
+python -m pip install matplotlib==3.10.8 scikit-learn==1.8.0
 B=out/experiment12/external_rd
+python benchmarks/rd12.py --dataset external --out "$B" --target 40
 python benchmarks/experiment14.py --data "$D" --baseline "$E/baseline" --external-base "$B" --model "$E/train/amc14_model.json" --analytic-model "$E/fixed/amc14_fixed_model.json" --all-vector-only --names 01 07 13 grace_hopper Minduka_Present_Blue_Pack china flower --out "$E/eval"
 python benchmarks/experiment14.py --data "$D" --baseline "$E/baseline" --model "$E/train/amc14_model.json" --analytic-model "$E/fixed/amc14_fixed_model.json" --all-vector-only --names 19 --out "$E/eval19"
 python benchmarks/experiment14.py --data "$D" --baseline "$E/baseline" --external-base "$B" --model "$E/train/amc14_model.json" --analytic-model "$E/fixed/amc14_fixed_model.json" --out "$E/mixed"
@@ -66,7 +67,7 @@ python codec/amc14_auto.py encode input.png result.amc --target 40
 python codec/amc14_auto.py decode result.amc reconstructed.png
 ```
 
-Local Linux suite: 42 passed, 1 MLX-only skipped (43 total). Unit tests include odd dimensions, exact vector and mixed packet decode, alpha, CRC/model digest rejection, parent-ratio equivalence and complete-file quality floor. GPU training and new Apple Silicon cross-platform results have not been validated here. No production decoder/security or browser integration claim.
+Benchmark runtime: Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0, Pillow 13.0.0, zstandard 0.25.0; optional controls used matplotlib 3.10.8 and scikit-learn 1.8.0. Local Linux suite: 42 passed, 1 MLX-only skipped (43 total). Unit tests include odd dimensions, exact vector and mixed packet decode, alpha, CRC/model digest rejection, parent-ratio equivalence and complete-file quality floor. GPU training and new Apple Silicon cross-platform results have not been validated here. No production decoder/security or browser integration claim.
 
 ## Next research gate
 
