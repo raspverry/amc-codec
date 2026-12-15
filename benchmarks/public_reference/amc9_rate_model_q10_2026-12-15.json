@@ -1,0 +1,36 @@
+{
+  "train_seed": 912601,
+  "validation_seed": 912699,
+  "train_images": 24,
+  "validation_images": 8,
+  "steps": 1200,
+  "objective": "rate",
+  "weight_q10_step": 8,
+  "architecture": [
+    24,
+    24,
+    9
+  ],
+  "model_bytes": 199,
+  "model_sha256": "fb6fa436d11ac122399937d2fab67c82e920b37b025c3e83b5477816536f927f",
+  "train": {
+    "samples": 72000,
+    "analytic_detail_mse": 30.003506172839508,
+    "learned_detail_mse": 29.70362962962963,
+    "analytic_mae": 2.039061728395062,
+    "learned_mae": 2.009432098765432,
+    "analytic_log_proxy": 0.90982510392502,
+    "learned_log_proxy": 0.8912320232560609
+  },
+  "validation": {
+    "samples": 24000,
+    "analytic_detail_mse": 38.250527777777776,
+    "learned_detail_mse": 37.957754629629626,
+    "analytic_mae": 2.397740740740741,
+    "learned_mae": 2.376263888888889,
+    "analytic_log_proxy": 1.0673406916136157,
+    "learned_log_proxy": 1.0538710986023496
+  },
+  "model_base64": "KLUv/WByBe0FADIGFB2wJemQt1AwGoiJKCMKFUVUGVhGMipAYUDhUK3mFGVZVh2jjxIwOhk5Wdk25cOgavTQ1GU7B5rOWFE4QhdLq4KzCZ6VzbIWivisjUsesot8M6Bw3inMsBnwAgqmWAfZhh9OjqSIEreVEKRJscCRuXebM1xIOjCNaChdhoxoamBJLILfGpcMoz5rYibapoONMAkX8sNtMCL6E9mIj0zGIMxqFMJ5IcSg4fDHm5qSADMMY5uYGm6TdTFTRg==",
+  "training_data": "procedural only; same training/validation seeds as MSE model"
+}

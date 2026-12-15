@@ -18,12 +18,12 @@ TARGETS=(35.,40.,45.)
 
 
 def one(args):
-    name,x,model_bytes,out,fresh_avif,speed=args
+    name,x,model_bytes,out,fresh_avif,speed,modes=args
     model=amc9.deserialize_model(model_bytes)
     rows=[];selected={};streams={}
     for bq in BASE_Q:
         base,L,d=amc9.encode_base(x,bq)
-        for mode in amc9.MODES:
+        for mode in modes:
             pred=amc9.predict(L,mode,model if mode=='learned' else None)
             seen={}
             def trial(q):
@@ -85,7 +85,7 @@ def one(args):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--input-dir',type=Path);p.add_argument('--model',type=Path,default=Path('out/experiment9/model.bin'));p.add_argument('--out',type=Path,default=Path('out/experiment9/dev'));p.add_argument('--workers',type=int,default=5);p.add_argument('--avif',action='store_true');p.add_argument('--speed',type=int,default=0,choices=range(11));p.add_argument('--public',action='store_true')
+    p=argparse.ArgumentParser();p.add_argument('--input-dir',type=Path);p.add_argument('--model',type=Path,default=Path('out/experiment9/model.bin'));p.add_argument('--out',type=Path,default=Path('out/experiment9/dev'));p.add_argument('--workers',type=int,default=5);p.add_argument('--avif',action='store_true');p.add_argument('--speed',type=int,default=0,choices=range(11));p.add_argument('--public',action='store_true');p.add_argument('--modes',nargs='+',choices=amc9.MODES,default=amc9.MODES)
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
     if a.input_dir is not None:
         images=[(p.stem,np.asarray(Image.open(p).convert('RGB'))) for p in sorted(a.input_dir.glob('*.png'))]
@@ -95,8 +95,8 @@ def main():
     if not images:raise SystemExit('No inputs')
     mb=amc9.load_model(a.model)
     with cf.ProcessPoolExecutor(max_workers=a.workers) as pool:
-        res=list(pool.map(one,[(n,x,mb,a.out,a.avif,a.speed) for n,x in images]))
+        res=list(pool.map(one,[(n,x,mb,a.out,a.avif,a.speed,a.modes) for n,x in images]))
     (a.out/'summary.json').write_text(json.dumps(dict(base_q=BASE_Q,detail_q=DETAIL_Q,targets=TARGETS,
-        model_bytes=len(mb),model_sha256=hashlib.sha256(mb).hexdigest(),avif_speed=a.speed if a.avif else None,
+        modes=a.modes,model_bytes=len(mb),model_sha256=hashlib.sha256(mb).hexdigest(),avif_speed=a.speed if a.avif else None,
         points=[r for v in res for r in v['points']],best=[r for v in res for r in v['best']],avif=[r for v in res for r in v['avif']]),indent=2))
 if __name__=='__main__':main()

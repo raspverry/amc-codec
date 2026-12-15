@@ -29,6 +29,8 @@ class AMC9Tests(unittest.TestCase):
         root=Path(__file__).resolve().parents[1]
         m=amc9.load_model(root/'benchmarks/public_reference/amc9_model_q10_2026-12-15.json')
         self.assertEqual(len(m),1188)
+        r=amc9.load_model(root/'benchmarks/public_reference/amc9_rate_model_q10_2026-12-15.json')
+        self.assertEqual(len(r),199)
 
     def test_fixed_point_inference(self):
         rng=np.random.default_rng(52)

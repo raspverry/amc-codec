@@ -52,7 +52,7 @@ def dataset(seed,count):
     return np.concatenate(X),np.concatenate(Y)
 
 
-def train(X,Y,steps=1200):
+def train(X,Y,steps=1200,objective="mse"):
     rng=np.random.default_rng(901)
     X=X.astype(np.float32)/64;Y=Y.astype(np.float32)/64
     W=rng.normal(0,.15,(amc9.DIM,amc9.HIDDEN)).astype(np.float32)
@@ -63,13 +63,22 @@ def train(X,Y,steps=1200):
     for i in range(1,steps+1):
         idx=rng.integers(0,len(X),512);x=X[idx];t=Y[idx]
         z=x@W+b;h=np.maximum(z,0);o=h@V+c
-        g=(o-t)*np.float32(2/o.size)
+        e=o-t
+        if objective=='rate':
+            # Smooth log-magnitude penalty (entropy proxy), not actual rate.
+            # s=2 pixels in normalized units; retain a small MSE term.
+            ss=np.float32(2/64)
+            g=(ss*e/(ss*ss+e*e)+.1*e)/np.float32(o.size)
+        else:g=e*np.float32(2/o.size)
         dz=(g@V.T)*(z>0)
         grads=[x.T@dz+1e-5*W,dz.sum(0),h.T@g+1e-5*V,g.sum(0)]
+        if objective=='rate':
+            grads[0]+=3e-5*np.sign(W);grads[2]+=3e-5*np.sign(V)
         for p,mm,vv,grad in zip(params,m,v,grads):
             mm*=.9;mm+=.1*grad;vv*=.999;vv+=.001*grad*grad
             p-=np.float32(.002)*(mm/(1-.9**i))/(np.sqrt(vv/(1-.999**i))+1e-8)
-    return [np.clip(np.rint(p*amc9.SCALE),-32768,32767).astype('<i2') for p in params]
+    step=8 if objective=='rate' else 1
+    return [np.clip(step*np.rint(p*amc9.SCALE/step),-32768,32767).astype('<i2') for p in params]
 
 
 def stats(X,Y,model):
@@ -77,17 +86,20 @@ def stats(X,Y,model):
     h=np.maximum(amc9.rdiv(X.astype(np.int64)@W+64*b,64),0)
     o=np.clip(amc9.rdiv(64*(h@V+amc9.SCALE*c),amc9.SCALE**2),-128,128)
     e=Y.astype(np.int64)-o
-    return dict(samples=len(X),analytic_detail_mse=float(np.mean(Y.astype(np.float64)**2)),learned_detail_mse=float(np.mean(e.astype(np.float64)**2)))
+    return dict(samples=len(X),analytic_detail_mse=float(np.mean(Y.astype(np.float64)**2)),learned_detail_mse=float(np.mean(e.astype(np.float64)**2)),
+                analytic_mae=float(np.mean(np.abs(Y))),learned_mae=float(np.mean(np.abs(e))),
+                analytic_log_proxy=float(np.mean(np.log2(1+(Y.astype(np.float64)/2)**2))),
+                learned_log_proxy=float(np.mean(np.log2(1+(e.astype(np.float64)/2)**2))))
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,default=Path('out/experiment9/model.bin'));p.add_argument('--steps',type=int,default=1200)
+    p=argparse.ArgumentParser();p.add_argument('--out',type=Path,default=Path('out/experiment9/model.bin'));p.add_argument('--steps',type=int,default=1200);p.add_argument('--objective',choices=('mse','rate'),default='mse')
     a=p.parse_args();a.out.parent.mkdir(parents=True,exist_ok=True)
     X,Y=dataset(912601,24);Xv,Yv=dataset(912699,8)
-    model=train(X,Y,a.steps);b=amc9.serialize_model(model);a.out.write_bytes(b)
+    model=train(X,Y,a.steps,a.objective);b=amc9.serialize_model(model);a.out.write_bytes(b)
     model=amc9.deserialize_model(b)
     r=dict(train_seed=912601,validation_seed=912699,train_images=24,validation_images=8,steps=a.steps,
-           architecture=[amc9.DIM,amc9.HIDDEN,amc9.OUT],model_bytes=len(b),model_sha256=hashlib.sha256(b).hexdigest(),
+           objective=a.objective,weight_q10_step=8 if a.objective=="rate" else 1,architecture=[amc9.DIM,amc9.HIDDEN,amc9.OUT],model_bytes=len(b),model_sha256=hashlib.sha256(b).hexdigest(),
            train=stats(X,Y,model),validation=stats(Xv,Yv,model))
     a.out.with_suffix('.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r,indent=2))
 
