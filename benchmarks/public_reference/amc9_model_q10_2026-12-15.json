@@ -1,0 +1,26 @@
+{
+  "train_seed": 912601,
+  "validation_seed": 912699,
+  "train_images": 24,
+  "validation_images": 8,
+  "steps": 1200,
+  "architecture": [
+    24,
+    24,
+    9
+  ],
+  "model_bytes": 1188,
+  "model_sha256": "fdd79a532ebef7d0b930533d3836c2033400db6a826926bfb2df0a9b5f560973",
+  "train": {
+    "samples": 72000,
+    "analytic_detail_mse": 30.003506172839508,
+    "learned_detail_mse": 28.890253086419754
+  },
+  "validation": {
+    "samples": 24000,
+    "analytic_detail_mse": 38.250527777777776,
+    "learned_detail_mse": 38.10259722222222
+  },
+  "model_base64": "KLUv/WByBdUkAOpmPBIXILo2A010G0UODJOoiHNR9fVg4zNUdwocAR4BIAGKksTBtHOB325hEgncbVZeWdV26v1G/2WeSUYjpZl4RwGG2c6A9vUeJ5htTbYxw52UIYclueRlIpGGG8yjGgGdTEKD2crLfnY5pbzjBLq526/W0HY1N585521jOdvilCOZq3z3GBfZ4ERvetgvmVc0It7V9vKtMb3tIaczh6QGJhg5vGt0GpHLzIamkv+syh0CcNDI5vvLe+q6zwr3DeBrV3uGeH7A7O4UpqNXeOlB+/GIPW5isV145GFj+5IoNnA3bShARdsQjnp+2MSgnmNcYaRTmcgEq5GEjGThjcGZxAs/Xffy0DR+mOzTzbrsoKGXjOpkqxrCzgbnncbmm8+S3puDutYmo2W5ybw/1nsk8ii3KEYy/lHdezN7UOfyzoR+6eRxt624QCtWuZE6ZHG4Hf2erc1qS3PMzbajxrGPdfziiz854mY+EYxWdHKzz33sYP/U4ZBhrexp1hLI3tShIkV5Ym6PMtG/Mb1JF79YnGHmMDq3mEM4BjDQqnwxLA0sa3Tq0R1JSktz8MPn7rOtuW3JFV7408j0aM64h2YGZYA53WlbgzGJXQT1TCSWfajoZ78SiW8McaZ/ahGFnQXxvuUaOxuyEIdJvrSwwZlnjiGt7DSbWsS07vawuZhhRWZY1KXk4gCpuTeU+bg3GoWIRDQTm80UHLAkx2lBUZ9yx77sgPhAQa/akismdC5ZWcYSshFvUSK4hnZ2VNTwtbm9bTmasYbdnYO88LQf3xv0YIYt3M0cX7KDegGGWJZGhvW3HzSbTE4hnvinEieZp95a3mIE1/xYOUQjP76fNWFc6mm/Zb8zP1y/Vf+Qyk+bd/dpYDX7GNT+2KhkcKISjE18sDV1/EsWd/nKjn5lgElN7mQWMMCb5uWFba3uVf76zI2GNYj77nS5m9ldmJYWvKOKib1CPdPSgAjudKFB2XcqUVzkVV4ywHW2JQMlScQaK3OVNoThBJf45Dc2M/Fcak62GMyB5KCHw31HJbI409c25508TncuE0hiUx/TysjM87YB3fcZjehkahfblA9+wuxQ2EA7h/hBXQM6y3s60MU8PrWwX5lpIc7wwWoWpRGBnOY8z5hvZOKdamCG+beDUc1ME6uajRb25RwrWEY/HtjTmY4jGblszS4f2Uqne9zoVre6+1Q7AzxNGQLwikQs4oCpebexsxzuad/4lGHEc5lpjCKCmT3sbOaZp4rTWcYtLtjas6Y238omZqKH3elHZvDFmd7jngRcc99ivqMQMw1pdJ+aTwAKMYgEtja4QR1sSP/mdTTzFrez1+1LEBc71IsMoQobmMZKh/rMa/6mh2fN6yJzWe9Qevjbsg43uFsZSh3z+tPZ1LCT6djGP5ISkalMYJ5RfDSfJTSwtg1dxzzVOEcCKhDDsLxgiFVt6kgfG9na1iQX9bZmEudo4WY6MMbMtjawxy3qb36Y1qP29LB5zbc2p+jBF9owhjo+p46DyeBT4rk3M8OowgkCGNyy1iQE8e62MS/9Qgn3mUIeQtGMdwIBAOO8QFEB",
+  "training_data": "procedural only; no photo source data or third-party weights"
+}

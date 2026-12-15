@@ -12,6 +12,7 @@ AMC는 독립 정지 이미지 압축 코덱 연구 프로젝트입니다. **동
 | v0.6 | 적응형 변환 8종, 추가 실제 인코딩·디코딩 설정 745개. 동일 9개 이미지에서 v0.5 최저 용량을 이기지 못해 실험용으로 보존. |
 | v0.7 실험 | [비선형 정수 잠재 예측 및 조건부 rANS](docs/AMC7.ko.md), 초기 실험으로 30% 달성 주장 없음. |
 | v0.8 실험 | [공간 적응형 율–왜곡 경쟁](docs/AMC8.ko.md), 40 dB 기준 비분할 대비 기하평균 7.40% 절감, 기존 AMC 최소값 갱신 0/9장. AVIF 대비 신규 개선 없음. |
+| v0.9 실험 | [학습형 비선형 예측 리프팅](docs/AMC9.ko.md), 직접 학습한 Q10 ReLU 복원 모델 및 고주파 잔차·가중치 전송. |
 | 다음 단계 | 비선형 분석·합성, 조건부 엔트로피 모델, 결정론적 복호화, 보호 영역 잔차, 독립 평가. |
 
 기존 개발 이미지는 반복 실험에 사용된 데이터이므로 공인 독립 벤치마크가 아닙니다. 개인 및 상업 이미지 원본은 공개 저장소에 포함하지 않습니다. 별도로 재현 가능한 합성 벤치마크와 사용자 지정 로컬 데이터 평가를 지원합니다.
@@ -34,6 +35,8 @@ python codec/amc7.py encode input.png conditional.amc --mode wave_context --q 10
 python codec/amc7.py decode conditional.amc decoded.png
 python codec/amc8.py encode input.png spatial.amc --psnr 40 --depth 2
 python codec/amc8.py decode spatial.amc decoded.png
+python codec/amc9.py encode input.png learned.amc --mode learned --model benchmarks/public_reference/amc9_model_q10_2026-12-15.json
+python codec/amc9.py decode learned.amc decoded.png
 make benchmark
 ```
 

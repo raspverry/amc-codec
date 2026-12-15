@@ -12,6 +12,7 @@ AMC is an experimental, independent still-image codec research project. Its goal
 | v0.6 | 745 additional actual encode/decode configurations across eight transform variants. No improvement over the v0.5 minimum on those nine images. Kept as an experimental branch of the codec. |
 | v0.7 experimental | [Nonlinear integer latent predictor and conditional rANS](docs/AMC7.md); early experiment, no 30% claim. |
 | v0.8 experimental | [Spatial rate–distortion competition](docs/AMC8.md), 7.40% smaller than its own root-only baseline at 40 dB, but 0/9 previous family minima improved. No new AVIF gain. |
+| v0.9 experimental | [Learned nonlinear predictive lifting](docs/AMC9.md), trained Q10 ReLU synthesis, explicit highpass residuals and embedded model. |
 | Next | Nonlinear analysis/synthesis, conditional entropy, deterministic decoder, protected detail residuals and independent evaluation. |
 
 The development images were reused; these numbers are not independently validated benchmark claims. Private or commercial source images are not included in this public repository. A reproducible synthetic benchmark is provided, and independent images can be supplied locally.
@@ -34,6 +35,8 @@ python codec/amc7.py encode input.png conditional.amc --mode wave_context --q 10
 python codec/amc7.py decode conditional.amc decoded.png
 python codec/amc8.py encode input.png spatial.amc --psnr 40 --depth 2
 python codec/amc8.py decode spatial.amc decoded.png
+python codec/amc9.py encode input.png learned.amc --mode learned --model benchmarks/public_reference/amc9_model_q10_2026-12-15.json
+python codec/amc9.py decode learned.amc decoded.png
 make benchmark
 ```
 
