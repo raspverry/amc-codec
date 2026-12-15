@@ -1,0 +1,46 @@
+# AMC Codec — 적응형 다중 스케일 이미지 압축
+
+[English README](README.md) · [연구 기록](docs/RESEARCH.ko.md)
+
+AMC는 독립 정지 이미지 압축 코덱 연구 프로젝트입니다. **동등 화질에서 AVIF 대비 전체 파일 크기를 최소 30% 줄이는 것**을 목표로 합니다. 현재 달성된 성과가 아닌 연구 목표입니다.
+
+## 개발 현황
+
+| 단계 | 실험 결과 |
+|---|---|
+| v0.5 | 적응형 웨이블릿, 계층 확률 및 팔레트·표면 모드. 개발 이미지 9개에서 RGB PSNR 40 dB 이상을 기준으로 AVIF 대비 기하평균 용량 비율 0.9613, 총합 용량 비율 1.0067. |
+| v0.6 | 적응형 변환 8종, 추가 실제 인코딩·디코딩 설정 745개. 동일 9개 이미지에서 v0.5 최저 용량을 이기지 못해 실험용으로 보존. |
+| 다음 단계 | 비선형 분석·합성, 조건부 엔트로피 모델, 결정론적 복호화, 보호 영역 잔차, 독립 평가. |
+
+기존 개발 이미지는 반복 실험에 사용된 데이터이므로 공인 독립 벤치마크가 아닙니다. 개인 및 상업 이미지 원본은 공개 저장소에 포함하지 않습니다. 별도로 재현 가능한 합성 벤치마크와 사용자 지정 로컬 데이터 평가를 지원합니다.
+
+## 설치 및 실행
+
+Python 3.12 이상, C 컴파일러와 `requirements.txt`의 의존성이 필요합니다.
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+make build
+make test
+python codec/amc5.py encode input.png output.amc --mode wave_mix --q 12
+python codec/amc5.py decode output.amc decoded.png
+python codec/amc6.py encode input.png experimental.amc --mode tree32 --q 10
+python codec/amc6.py decode experimental.amc decoded.png
+make benchmark
+```
+
+개인 데이터는 `private_data`에 넣고 `python benchmarks/run.py --input-dir private_data --out out/private --speed 0`으로 평가합니다. 생성된 이미지, 비트스트림, 로컬 결과는 Git에 올라가지 않도록 제외했습니다. 현재 Linux에서 검증하고 있으며 Apple Silicon의 성능·호환성은 별도 검증이 필요합니다.
+
+## 연구 원칙
+
+- 헤더, 학습 가중치, 부가 정보까지 모든 파일 바이트를 계산합니다.
+- 최종 평가에는 동일 실제 화질, AVIF libaom speed 0, 4:4:4 및 4:2:0을 사용하며 픽셀 정확도와 지각 화질을 분리합니다.
+- 성공뿐 아니라 실패한 실험과 한계도 기록합니다.
+- 상품명·로고·글자 등의 중요한 세부 정보를 임의 생성하지 않습니다.
+- 실험용 참조 구현입니다. 신뢰할 수 있는 파일에만 사용하며 아직 상용 보안 감사 및 기기별 동일 복호화 보증을 완료하지 않았습니다.
+
+## 라이선스
+
+공개 연구 저장소입니다. 별도의 배포·재사용 라이선스는 선택되지 않았습니다. 외부 의존성에는 각 프로젝트의 라이선스가 적용됩니다.
