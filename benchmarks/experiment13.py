@@ -77,9 +77,6 @@ def run_one(arg):
             pairs.append(dict(base=rb,fixed=rf,embedded=re))
     if reuse is not None:
         source=reuse/name/'results.json'
-        for _ in range(180):
-            if source.exists():break
-            time.sleep(1)
         previous=json.loads(source.read_text())
         if previous['manifest']['rgb_sha256']!=manifest['rgb_sha256']:raise ValueError('AVIF reuse source mismatch')
         avrows=previous['avif_grid']
@@ -133,6 +130,9 @@ def main():
         for n,x in load_samples('external'):
             m=dict(name=n,shape=list(x.shape),rgb_sha256=hashlib.sha256(x.tobytes()).hexdigest())
             items.append((n,x,w,'reused-v12',m,a.out,a.speed,a.family,a.reuse_avif))
+    if a.reuse_avif is not None:
+        missing=[n for n,*_ in items if not (a.reuse_avif/n/'results.json').is_file()]
+        if missing:raise ValueError('AVIF source run must finish first: '+', '.join(missing))
     with cf.ProcessPoolExecutor(max_workers=a.workers) as pool:
         results=list(pool.map(run_one,items))
     (a.out/'summary.json').write_text(json.dumps(dict(targets=TARGETS,modes=MODES,grid=GRID,avif_grid=AVGRID,speed=a.speed,family=a.family,model_sha256=(amc13.model_hash(w) if a.family=='af' else amc13_latent.digest(w)).hex(),images=results),indent=2)+'\n')
