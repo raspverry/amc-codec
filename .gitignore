@@ -23,3 +23,6 @@ local_data/
 *.npy
 
 *.ar12
+*.av14
+*.aq14
+*.ap14

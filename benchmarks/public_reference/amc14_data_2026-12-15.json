@@ -1,0 +1,357 @@
+{
+  "selection": "Evenly spaced filenames in BSDS train/val sorted lists, 32 train/8 validation; Kodak test fixed ordinal 01,07,13,19. No test used for fitting.",
+  "sources": [
+    {
+      "split": "train",
+      "name": "103041.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/103041.jpg",
+      "git_blob_sha": "cf306801c8def5ff6927cdf98b9547460dc7f4a0",
+      "size": 57599
+    },
+    {
+      "split": "train",
+      "name": "108041.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/108041.jpg",
+      "git_blob_sha": "41ffe0fc22ff2797d99ec7a9f2e72430682391cd",
+      "size": 68515
+    },
+    {
+      "split": "train",
+      "name": "113044.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/113044.jpg",
+      "git_blob_sha": "97f7a7cae0c633e16319c3fb0e78803e729c81ff",
+      "size": 96952
+    },
+    {
+      "split": "train",
+      "name": "122048.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/122048.jpg",
+      "git_blob_sha": "8fdfa3438b4b70b719fd85b01e1cb22a71a275e1",
+      "size": 51019
+    },
+    {
+      "split": "train",
+      "name": "135069.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/135069.jpg",
+      "git_blob_sha": "a009ee5eef8dd31129d7893306d7b07410c701ba",
+      "size": 23655
+    },
+    {
+      "split": "train",
+      "name": "145014.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/145014.jpg",
+      "git_blob_sha": "dcfce8f95072c2a973a019470a796ced8ee9a133",
+      "size": 83165
+    },
+    {
+      "split": "train",
+      "name": "151087.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/151087.jpg",
+      "git_blob_sha": "cee544fd73ede21c4c6bc56a388e5999ee22f521",
+      "size": 72005
+    },
+    {
+      "split": "train",
+      "name": "159029.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/159029.jpg",
+      "git_blob_sha": "194520db1f9b090d20c64881ec36509c6535a278",
+      "size": 90038
+    },
+    {
+      "split": "train",
+      "name": "164074.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/164074.jpg",
+      "git_blob_sha": "1160d1caadae0c9f6aebba68edcd8fcdf16fedd6",
+      "size": 80390
+    },
+    {
+      "split": "train",
+      "name": "176019.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/176019.jpg",
+      "git_blob_sha": "133c8e0000085866a9c8e6e4cc8916acfb8e8340",
+      "size": 106145
+    },
+    {
+      "split": "train",
+      "name": "181091.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/181091.jpg",
+      "git_blob_sha": "483ddfe6ccb46de9f650aec85355f45cba149acc",
+      "size": 87186
+    },
+    {
+      "split": "train",
+      "name": "187071.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/187071.jpg",
+      "git_blob_sha": "0226210d5146a3c64622830b6216b6309895fef2",
+      "size": 77938
+    },
+    {
+      "split": "train",
+      "name": "196015.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/196015.jpg",
+      "git_blob_sha": "8dfaf6e927323b8a5c21ae6068130fe4f6f28d40",
+      "size": 66079
+    },
+    {
+      "split": "train",
+      "name": "207056.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/207056.jpg",
+      "git_blob_sha": "d32c0b643555804eb4240f480530e7e0fb55cad4",
+      "size": 73195
+    },
+    {
+      "split": "train",
+      "name": "22013.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/22013.jpg",
+      "git_blob_sha": "da70331a82f62a83173f15454072170768957c06",
+      "size": 70845
+    },
+    {
+      "split": "train",
+      "name": "23025.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/23025.jpg",
+      "git_blob_sha": "b3bb33d3c2498a52d37b7dcf8dd896eb1fb0024a",
+      "size": 65137
+    },
+    {
+      "split": "train",
+      "name": "239007.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/239007.jpg",
+      "git_blob_sha": "61d0e956def00e66aa8d1434a6f4b6b390a5f5df",
+      "size": 75917
+    },
+    {
+      "split": "train",
+      "name": "246016.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/246016.jpg",
+      "git_blob_sha": "d8c6ba885656f80c15379d743cfb633c23a532ed",
+      "size": 54069
+    },
+    {
+      "split": "train",
+      "name": "253036.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/253036.jpg",
+      "git_blob_sha": "91a8e0eaa9de9efcfff120f0cf3773529b109851",
+      "size": 42387
+    },
+    {
+      "split": "train",
+      "name": "27059.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/27059.jpg",
+      "git_blob_sha": "6d409ed5c2835f29b8e526f5d118ca4da80f1439",
+      "size": 72530
+    },
+    {
+      "split": "train",
+      "name": "285036.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/285036.jpg",
+      "git_blob_sha": "ce030a0f0b3c5f9a64447e576b4562d1b3cc710d",
+      "size": 56346
+    },
+    {
+      "split": "train",
+      "name": "302003.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/302003.jpg",
+      "git_blob_sha": "fa2159131c7c2a819039130d891c3e53cd41b295",
+      "size": 59611
+    },
+    {
+      "split": "train",
+      "name": "317080.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/317080.jpg",
+      "git_blob_sha": "2b14b5d4da90ff35443b9f7667b6f66cc5cc8b2d",
+      "size": 65051
+    },
+    {
+      "split": "train",
+      "name": "35058.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/35058.jpg",
+      "git_blob_sha": "71f8a13c95e6aaa902afaa886102abda31025825",
+      "size": 43382
+    },
+    {
+      "split": "train",
+      "name": "368016.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/368016.jpg",
+      "git_blob_sha": "295db06c519ab5af3ca48c00d6c8a616165e58b6",
+      "size": 76946
+    },
+    {
+      "split": "train",
+      "name": "376001.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/376001.jpg",
+      "git_blob_sha": "fa765e8def0be6f74b5e58c523696a957959dfa7",
+      "size": 94238
+    },
+    {
+      "split": "train",
+      "name": "42044.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/42044.jpg",
+      "git_blob_sha": "31c2217014925ed63f8be56b112587ccd06a05c2",
+      "size": 51644
+    },
+    {
+      "split": "train",
+      "name": "48055.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/48055.jpg",
+      "git_blob_sha": "298aba09c18102dac0582a0b7bf91c67d2b625cf",
+      "size": 76651
+    },
+    {
+      "split": "train",
+      "name": "61060.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/61060.jpg",
+      "git_blob_sha": "bb89b342478b30b7ef69843f0805c959bee0e543",
+      "size": 75578
+    },
+    {
+      "split": "train",
+      "name": "66039.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/66039.jpg",
+      "git_blob_sha": "926dbf8d78b38a804562e9e05591cb294d1c908c",
+      "size": 76757
+    },
+    {
+      "split": "train",
+      "name": "78019.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/78019.jpg",
+      "git_blob_sha": "b769712264fc3845e24106bed58c79d45afff184",
+      "size": 86063
+    },
+    {
+      "split": "train",
+      "name": "92059.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/train/92059.jpg",
+      "git_blob_sha": "7e7f0e8b269b05b936e089f3aa45142458807bef",
+      "size": 80156
+    },
+    {
+      "split": "validation",
+      "name": "108005.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/val/108005.jpg",
+      "git_blob_sha": "bc3fd096062e585389abb1d382bb0bd1c711e442",
+      "size": 81296
+    },
+    {
+      "split": "validation",
+      "name": "145086.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/val/145086.jpg",
+      "git_blob_sha": "db624718fbc222c7517b74d72abf2fe2744791ae",
+      "size": 78240
+    },
+    {
+      "split": "validation",
+      "name": "175032.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/val/175032.jpg",
+      "git_blob_sha": "a3162688f79ee1e110d5df405a6b2bb7d78bca89",
+      "size": 120999
+    },
+    {
+      "split": "validation",
+      "name": "220075.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/val/220075.jpg",
+      "git_blob_sha": "5ee608bde0115eaa4f918ef5674bddaab1b52a9c",
+      "size": 68922
+    },
+    {
+      "split": "validation",
+      "name": "291000.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/val/291000.jpg",
+      "git_blob_sha": "3742db73ee1dfea7edf5003fae68d0f091bd08e0",
+      "size": 126011
+    },
+    {
+      "split": "validation",
+      "name": "351093.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/val/351093.jpg",
+      "git_blob_sha": "252878f7cfd84004f458c6ecbea115a2b9e40ccb",
+      "size": 87813
+    },
+    {
+      "split": "validation",
+      "name": "54082.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/val/54082.jpg",
+      "git_blob_sha": "818474ec5fe619ca104a66610967f45956ea47d6",
+      "size": 71425
+    },
+    {
+      "split": "validation",
+      "name": "85048.jpg",
+      "repo": "BIDS/BSDS500",
+      "path": "BSDS500/data/images/val/85048.jpg",
+      "git_blob_sha": "7fa800906bbd1f32bdb8f99fc537d23ecc21773e",
+      "size": 86078
+    },
+    {
+      "split": "test",
+      "name": "01.png",
+      "repo": "MohamedBakrAli/Kodak-Lossless-True-Color-Image-Suite",
+      "path": "PhotoCD_PCD0992/01.png",
+      "git_blob_sha": "14317f0301e7610026f61e78192ade6089025115",
+      "size": 736501
+    },
+    {
+      "split": "test",
+      "name": "07.png",
+      "repo": "MohamedBakrAli/Kodak-Lossless-True-Color-Image-Suite",
+      "path": "PhotoCD_PCD0992/07.png",
+      "git_blob_sha": "d04374d24676b2d4b3456637f573b53313bd1035",
+      "size": 566322
+    },
+    {
+      "split": "test",
+      "name": "13.png",
+      "repo": "MohamedBakrAli/Kodak-Lossless-True-Color-Image-Suite",
+      "path": "PhotoCD_PCD0992/13.png",
+      "git_blob_sha": "b35c9d39b44b33140512bda5679c4f3381ce694f",
+      "size": 822712
+    },
+    {
+      "split": "test",
+      "name": "19.png",
+      "repo": "MohamedBakrAli/Kodak-Lossless-True-Color-Image-Suite",
+      "path": "PhotoCD_PCD0992/19.png",
+      "git_blob_sha": "e359a32a4833d25c903a6be72c3a8434cbc68a52",
+      "size": 671476
+    }
+  ]
+}
