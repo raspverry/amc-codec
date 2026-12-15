@@ -8,6 +8,7 @@ endif
 build:
 	$(CC) -O3 $(SHARED) codec/context.c -o codec/context_native.so
 	$(CC) -O3 $(SHARED) codec/context5.c -o codec/context5_native.so
+	$(CC) -O3 $(SHARED) codec/context12.c -o codec/context12_native.so
 	$(CC) -O3 $(SHARED) codec/palette5.c -o codec/palette5_native.so
 	$(CC) -O3 $(SHARED) codec/rans.c -o codec/rans_native.so
 test: build
