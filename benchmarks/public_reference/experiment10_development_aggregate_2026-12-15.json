@@ -1,0 +1,188 @@
+{
+  "initial_settings": 450,
+  "refinement_settings": 56,
+  "initial_selected_streams": 135,
+  "recode_selected_streams": 19,
+  "refinement_selected_streams": 9,
+  "fresh_AVIF_settings": 0,
+  "thresholds": {
+    "35": {
+      "images_with_candidate": 9,
+      "best_total_bytes": 232527,
+      "initial_by_mode": {
+        "scalar": {
+          "n": 9,
+          "common_with_scalar": 9,
+          "geomean_vs_scalar": 1.0,
+          "wins_vs_scalar": 0,
+          "total_bytes": 235194,
+          "learned_bands": 0,
+          "static_bands": 0
+        },
+        "identity": {
+          "n": 9,
+          "common_with_scalar": 9,
+          "geomean_vs_scalar": 1.2718192474868224,
+          "wins_vs_scalar": 0,
+          "total_bytes": 300046,
+          "learned_bands": 108,
+          "static_bands": 0
+        },
+        "learned": {
+          "n": 9,
+          "common_with_scalar": 9,
+          "geomean_vs_scalar": 1.396201713549663,
+          "wins_vs_scalar": 0,
+          "total_bytes": 312723,
+          "learned_bands": 108,
+          "static_bands": 0
+        },
+        "hybrid_identity": {
+          "n": 9,
+          "common_with_scalar": 9,
+          "geomean_vs_scalar": 0.9775495494083222,
+          "wins_vs_scalar": 1,
+          "total_bytes": 233737,
+          "learned_bands": 6,
+          "static_bands": 0
+        },
+        "hybrid_learned": {
+          "n": 9,
+          "common_with_scalar": 9,
+          "geomean_vs_scalar": 0.9808867113523724,
+          "wins_vs_scalar": 1,
+          "total_bytes": 233629,
+          "learned_bands": 2,
+          "static_bands": 0
+        }
+      }
+    },
+    "40": {
+      "images_with_candidate": 9,
+      "best_total_bytes": 368368,
+      "initial_by_mode": {
+        "scalar": {
+          "n": 9,
+          "common_with_scalar": 9,
+          "geomean_vs_scalar": 1.0,
+          "wins_vs_scalar": 0,
+          "total_bytes": 383681,
+          "learned_bands": 0,
+          "static_bands": 0
+        },
+        "identity": {
+          "n": 9,
+          "common_with_scalar": 9,
+          "geomean_vs_scalar": 1.1231454452694787,
+          "wins_vs_scalar": 1,
+          "total_bytes": 400569,
+          "learned_bands": 108,
+          "static_bands": 0
+        },
+        "learned": {
+          "n": 9,
+          "common_with_scalar": 9,
+          "geomean_vs_scalar": 1.2639922002737896,
+          "wins_vs_scalar": 0,
+          "total_bytes": 440175,
+          "learned_bands": 108,
+          "static_bands": 0
+        },
+        "hybrid_identity": {
+          "n": 9,
+          "common_with_scalar": 9,
+          "geomean_vs_scalar": 0.9931865718244355,
+          "wins_vs_scalar": 1,
+          "total_bytes": 377339,
+          "learned_bands": 3,
+          "static_bands": 0
+        },
+        "hybrid_learned": {
+          "n": 9,
+          "common_with_scalar": 9,
+          "geomean_vs_scalar": 1.0,
+          "wins_vs_scalar": 0,
+          "total_bytes": 383681,
+          "learned_bands": 0,
+          "static_bands": 0
+        }
+      }
+    },
+    "45": {
+      "images_with_candidate": 9,
+      "best_total_bytes": 634918,
+      "initial_by_mode": {
+        "scalar": {
+          "n": 9,
+          "common_with_scalar": 9,
+          "geomean_vs_scalar": 1.0,
+          "wins_vs_scalar": 0,
+          "total_bytes": 654759,
+          "learned_bands": 0,
+          "static_bands": 0
+        },
+        "identity": {
+          "n": 9,
+          "common_with_scalar": 9,
+          "geomean_vs_scalar": 1.1283642377270582,
+          "wins_vs_scalar": 2,
+          "total_bytes": 697032,
+          "learned_bands": 108,
+          "static_bands": 0
+        },
+        "learned": {
+          "n": 9,
+          "common_with_scalar": 9,
+          "geomean_vs_scalar": 1.277974041081346,
+          "wins_vs_scalar": 0,
+          "total_bytes": 771530,
+          "learned_bands": 108,
+          "static_bands": 0
+        },
+        "hybrid_identity": {
+          "n": 9,
+          "common_with_scalar": 9,
+          "geomean_vs_scalar": 1.000885914752877,
+          "wins_vs_scalar": 0,
+          "total_bytes": 655960,
+          "learned_bands": 2,
+          "static_bands": 0
+        },
+        "hybrid_learned": {
+          "n": 9,
+          "common_with_scalar": 9,
+          "geomean_vs_scalar": 1.0,
+          "wins_vs_scalar": 0,
+          "total_bytes": 654759,
+          "learned_bands": 0,
+          "static_bands": 0
+        }
+      }
+    }
+  },
+  "same_reconstruction_recode": {
+    "wins": 9,
+    "geomean_ratio": 0.954253195532858,
+    "total_ratio": 0.9727047357432315
+  },
+  "dataset": "nine reused development images; names and individual records withheld",
+  "previous_AVIF_speed_counts": {
+    "0": 6,
+    "2": 3
+  },
+  "prior_family_total_bytes": 330567,
+  "retained_family_total_bytes": 329961,
+  "new_family_wins": 1,
+  "AMC10_vs_previous_AVIF": {
+    "images": 9,
+    "wins": 2,
+    "geomean_ratio": 1.4849613194516407,
+    "total_ratio": 1.113015312843693
+  },
+  "family_vs_previous_AVIF": {
+    "images": 9,
+    "wins": 5,
+    "geomean_ratio": 0.9530562132201265,
+    "total_ratio": 0.9969694589139604
+  }
+}

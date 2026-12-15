@@ -13,7 +13,7 @@ AMC is an experimental, independent still-image codec research project. Its goal
 | v0.7 experimental | [Nonlinear integer latent predictor and conditional rANS](docs/AMC7.md); early experiment, no 30% claim. |
 | v0.8 experimental | [Spatial rate–distortion competition](docs/AMC8.md), 7.40% smaller than its own root-only baseline at 40 dB, but 0/9 previous family minima improved. No new AVIF gain. |
 | v0.9 experimental | [Learned nonlinear predictive lifting](docs/AMC9.md), trained rate-proxy model reduces full files by 11.16% versus the first learned model, but is still larger than analytic and AVIF baselines. No new family minimum. |
-| v0.10 experimental | [Joint learned transform and entropy model](docs/AMC10.md), companding, interleaved rANS and local rate–distortion competition. |
+| v0.10 experimental | [Joint learned transform and entropy model](docs/AMC10.md), one previous minimum improved by 2.11%; retained family 4.69% smaller by geometric mean vs reused AVIF. Target not met. |
 | Next | Nonlinear analysis/synthesis, conditional entropy, deterministic decoder, protected detail residuals and independent evaluation. |
 
 The development images were reused; these numbers are not independently validated benchmark claims. Private or commercial source images are not included in this public repository. A reproducible synthetic benchmark is provided, and independent images can be supplied locally.
